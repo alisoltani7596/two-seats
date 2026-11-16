@@ -183,27 +183,55 @@
   <section class="panel" data-panel="map">
     <div class="panel-head">
       <p class="eyebrow">Map</p>
-      <h1>Where the stories happen</h1>
-      <p class="lede">Settings, and the real places that stood in for invented ones.</p>
+      <h1 id="mapTitle">Every title, by similarity</h1>
+      <p class="lede" id="mapLede">Titles that share genres, moods, people, language and era sit together. Your ratings and your best joint picks are marked on top.</p>
     </div>
-    <div class="map-controls">
-      <div id="mapKind" class="seg" role="group" aria-label="Place type">
-        <button type="button" data-kind="all">Both</button>
-        <button type="button" data-kind="set">Set there</button>
-        <button type="button" data-kind="filmed">Filmed there</button>
-      </div>
-      <div id="mapSeen" class="seg" role="group" aria-label="Rated or not">
-        <button type="button" data-seen="all">All</button>
-        <button type="button" data-seen="rated">Rated</button>
-        <button type="button" data-seen="unrated">Not rated</button>
-      </div>
-      <div class="zooms">
-        <button type="button" class="icon-btn" id="zoomOut" aria-label="Zoom out">−</button>
-        <button type="button" class="icon-btn" id="zoomIn" aria-label="Zoom in">+</button>
-        <button type="button" class="btn ghost sm" id="zoomReset">Reset</button>
+    <div class="map-modes">
+      <div id="mapMode" class="seg" role="group" aria-label="Which map">
+        <button type="button" data-mapmode="movies">Movie map</button>
+        <button type="button" data-mapmode="world">Filming locations</button>
       </div>
     </div>
-    <div class="map-wrap"><div class="map-frame"><svg id="map" role="img" aria-label="World map of story locations"></svg></div><div id="mapSide" class="map-side"></div></div>
+
+    <div id="movieView">
+      <div class="map-controls">
+        <label class="search mm-search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="mmQ" placeholder="Find a title on the map…" autocomplete="off" aria-label="Find a title on the map"><div class="sugg" id="mmSugg" hidden></div></label>
+        <div class="seg" role="group" aria-label="Overlays">
+          <button type="button" data-mmlayer="rated">Your ratings</button>
+          <button type="button" data-mmlayer="picks">Top picks</button>
+        </div>
+        <div class="zooms">
+          <button type="button" class="icon-btn" data-mmzoom="out" aria-label="Zoom out">−</button>
+          <button type="button" class="icon-btn" data-mmzoom="in" aria-label="Zoom in">+</button>
+          <button type="button" class="btn ghost sm" data-mmzoom="home">Reset</button>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <div class="map-frame mm-frame" id="mmFrame"><div class="map-loading">Loading the map…</div></div>
+        <div id="mmSide" class="map-side"></div>
+      </div>
+    </div>
+
+    <div id="worldView" hidden>
+      <div class="map-controls">
+        <div id="mapKind" class="seg" role="group" aria-label="Place type">
+          <button type="button" data-kind="all">Both</button>
+          <button type="button" data-kind="set">Set there</button>
+          <button type="button" data-kind="filmed">Filmed there</button>
+        </div>
+        <div id="mapSeen" class="seg" role="group" aria-label="Rated or not">
+          <button type="button" data-seen="all">All</button>
+          <button type="button" data-seen="rated">Rated</button>
+          <button type="button" data-seen="unrated">Not rated</button>
+        </div>
+        <div class="zooms">
+          <button type="button" class="icon-btn" id="zoomOut" aria-label="Zoom out">−</button>
+          <button type="button" class="icon-btn" id="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" class="btn ghost sm" id="zoomReset">Reset</button>
+        </div>
+      </div>
+      <div class="map-wrap"><div class="map-frame"><svg id="map" role="img" aria-label="World map of story locations"></svg></div><div id="mapSide" class="map-side"></div></div>
+    </div>
   </section>
 
   <!-- ask -->
@@ -247,6 +275,7 @@
 <script src="src/poster.js"></script>
 <script src="src/share.js"></script>
 <script src="src/map.js"></script>
+<script src="src/moviemap.js"></script>
 <script src="src/ask.js"></script>
 <script src="src/app.js"></script>
 </body>

@@ -268,6 +268,7 @@ function ensureWatch() {
     rerenderAll();
   }).catch(() => {});
 }
+function redrawMovieMap() { if (state.tab === "map" && window.TSMovieMap) { window.TSMovieMap.redraw(); if ((state.mapMode || "movies") === "movies") renderMovieSide(); } }
 function rerenderAll() {
   if (!state.libReady || $("#app").hidden) return;
   syncChrome();
@@ -875,14 +876,63 @@ function ensureMapLibs() {
   return mapLibs;
 }
 function setMapNote(text) {
-  const frame = $(".map-frame");
+  const frame = $("#worldView .map-frame");
   let note = frame.querySelector(".map-loading");
   if (text == null) { if (note) note.hidden = true; return; }
   if (!note) { frame.insertAdjacentHTML("beforeend", `<div class="map-loading"></div>`); note = frame.querySelector(".map-loading"); }
   note.hidden = false;
   note.textContent = text;
 }
+// ---------------------------------------------------------------- movie map
 function renderMap() {
+  const mode = state.mapMode || "movies";
+  $$("#mapMode button").forEach(b => b.classList.toggle("is-on", b.dataset.mapmode === mode));
+  $("#movieView").hidden = mode !== "movies";
+  $("#worldView").hidden = mode !== "world";
+  if (mode === "world") {
+    $("#mapTitle").textContent = "Where the stories happen";
+    $("#mapLede").textContent = "Settings, and the real places that stood in for invented ones.";
+    return renderWorldMap();
+  }
+  $("#mapTitle").textContent = "Every title, by similarity";
+  $("#mapLede").textContent = solo()
+    ? "Titles that share genres, moods, people, language and era sit together. What you've rated is ringed, and your best picks are marked in white."
+    : `Titles that share genres, moods, people, language and era sit together. ${nameOf("a")}'s ratings are ringed in amber, ${nameOf("b")}'s in teal, and your best joint picks are marked in white.`;
+  renderMovieMap();
+}
+function movieMapApi() {
+  return {
+    titles: TITLES,
+    visible: i => typeOK(TITLES[i]),
+    reach: reachNorm,
+    entry: getEntry,
+    seats: seatsOn,
+    isDark: () => currentTheme() === "dark",
+    esc, year: yearLabel,
+    open: openDrawer,
+    // The audience's top 60 picks, as row indices: drawn white on the map.
+    picks: () => candidates().slice(0, 60).map(t => t.i)
+  };
+}
+function renderMovieMap() {
+  const L = window.TSMovieMap.layers();
+  $$("[data-mmlayer]").forEach(b => b.classList.toggle("is-on", !!L[b.dataset.mmlayer]));
+  const frame = $("#mmFrame");
+  window.TSMovieMap.show(frame, movieMapApi()).then(renderMovieSide)
+    .catch(() => { frame.innerHTML = `<div class="map-loading">The map couldn't load. Check the connection and try again.</div>`; });
+}
+function renderMovieSide() {
+  const regs = window.TSMovieMap.regions().map((g, j) => [g, j]).sort((a, b) => b[0].n - a[0].n);
+  const rated = seatsOn().map(sx => [sx, TITLES.reduce((n, t) => n + (getEntry(t.id).w[sx] ? 1 : 0), 0)]);
+  const dark = currentTheme() === "dark";
+  const dot = hue => `hsl(${hue} ${dark ? "62% 62%" : "58% 44%"})`;
+  $("#mmSide").innerHTML = `
+    <div class="map-legend">${rated.map(([sx, n]) => `<span><i style="background:var(--${sx})"></i>${esc(nameOf(sx))} · ${n} rated</span>`).join("")}<span><i style="background:var(--ink)"></i>top picks</span></div>
+    <h3>Regions</h3>
+    <p class="hint">${regs.length} neighbourhoods, named from what's most typical of each. Tap one to fly there; scroll or pinch to zoom, drag to move, tap a dot to open it.</p>
+    <div class="place-list">${regs.map(([g, j]) => `<button type="button" class="place-row" data-mmregion="${j}"><span><i class="mm-dot" style="background:${dot(g.hue)}"></i>${esc(g.name)}<small>${esc(g.top.map(i => TITLES[i] ? TITLES[i].title : "").filter(Boolean).join(", "))}</small></span><span class="n">${g.n.toLocaleString()}</span></button>`).join("")}</div>`;
+}
+function renderWorldMap() {
   $$("#mapKind button").forEach(b => b.classList.toggle("is-on", b.dataset.kind === state.mapKind));
   $$("#mapSeen button").forEach(b => b.classList.toggle("is-on", b.dataset.seen === state.mapSeen));
   if (!state.extraReady) { $("#mapSide").innerHTML = `<p class="hint">Loading locations…</p>`; return; }
@@ -1049,11 +1099,24 @@ function removeFav(kind, name) {
 }
 
 // ---------------------------------------------------------------- drawer
+// Nearest neighbours from the movie map, minus anything the audience disliked.
+function fillMoreLike(t) {
+  window.TSMovieMap.load().then(() => {
+    const box = $("#moreLike");
+    if (!box || box.dataset.for !== t.id) return;
+    const near = (window.TSMovieMap.neighbours(t.i) || []).map(i => TITLES[i]).filter(x => x && kidsOK(x) && openFor(getEntry(x.id), state.who)).slice(0, 10);
+    const region = window.TSMovieMap.regionOf(t.i);
+    box.innerHTML = near.length
+      ? `<h3>More like this</h3>${region ? `<p class="hint" style="margin:0 0 10px">In the <button type="button" class="link" data-mmshow="${t.id}">${esc(region.name)}</button> neighbourhood of the movie map.</p>` : ""}<div class="rail rail-sm">${near.map(x => cardHTML(x)).join("")}</div>`
+      : `<h3>More like this</h3><p class="hint">Everything nearby has already been rated.</p>`;
+  }).catch(() => { const box = $("#moreLike"); if (box) box.remove(); });
+}
 function openDrawer(id) { state.drawerId = id; $("#scrim").hidden = false; $("#drawer").hidden = false; renderDrawer(); $("#drawer").scrollTop = 0; }
 function closeDrawer() { state.drawerId = null; $("#scrim").hidden = true; $("#drawer").hidden = true; }
 function renderDrawer() {
   const t = BY_ID[state.drawerId];
   if (!t) return closeDrawer();
+  setTimeout(() => fillMoreLike(t), 0);
   const e = getEntry(t.id), L = links(t), c = profiles();
   const isFav = (k, n) => state.prefs.favorites[k].includes(n);
   const people = (label, kind, arr) => arr.length
@@ -1094,6 +1157,7 @@ function renderDrawer() {
         ${anyRated(e) ? `<div style="margin-top:18px"><h3>What stood out</h3><div class="react">${CHIPS.map(ch => `<button type="button" class="chip${(e.chips || []).includes(ch.id) ? " is-on" : ""}" data-act="chip" data-chip="${ch.id}" data-id="${t.id}">${esc(ch.label)}</button>`).join("")}</div></div>
         <div style="margin-top:18px"><h3>Note</h3><textarea data-act="note" data-id="${t.id}" placeholder="Anything to remember…">${esc(e.note)}</textarea></div>` : ""}
       </div>
+      <div class="d-sec" id="moreLike" data-for="${t.id}"><h3>More like this</h3><p class="hint">Finding neighbours…</p></div>
       <div class="d-sec"><h3>People</h3>${people(t.t === "movie" ? "Director" : "Creator", "directors", t.director)}${people("Cast", "actors", t.cast)}<p class="hint">Tap a name to make it a favourite.</p></div>
       ${t.places.length ? `<div class="d-sec"><h3>Where it happens</h3><div class="places">${t.places.map(p => `<div><svg class="ic"><use href="#i-pin"/></svg>${esc(p.name)}<span class="kind">${p.kind === "set" ? "setting" : "filmed here"}</span></div>`).join("")}</div></div>` : ""}
       <div class="d-sec"><h3>Details</h3><dl class="kv">
@@ -1117,6 +1181,7 @@ function applyTheme() {
 
 // ---------------------------------------------------------------- events
 function afterEdit() {
+  redrawMovieMap();
   if (state.tab === "rate") renderRate();
   else if (state.tab !== "ask") renderTab();
   if (state.drawerId) renderDrawer();
@@ -1128,7 +1193,7 @@ document.addEventListener("click", ev => {
 
   if (b.id === "startBtn") return startFromSetup();
   if (b.id === "soloBtn") { $("#nameB").value = ""; state.people.b.on = false; return startFromSetup(); }
-  if (b.id === "themeBtn") { state.prefs.theme = currentTheme() === "dark" ? "light" : "dark"; applyTheme(); save(); syncChrome(); return; }
+  if (b.id === "themeBtn") { state.prefs.theme = currentTheme() === "dark" ? "light" : "dark"; applyTheme(); save(); syncChrome(); redrawMovieMap(); return; }
 
   if (b.dataset.trailer) { const t = BY_ID[b.dataset.trailer]; if (t && t.trailer) { ev.preventDefault(); openTrailer(t); } return; }
   if (b.hasAttribute("data-closeplayer") || b.id === "player") return closeTrailer();
@@ -1156,6 +1221,12 @@ document.addEventListener("click", ev => {
   if (b.id === "resetFilters") { state.filters = DEFAULT_FILTERS(); renderBrowse(); return; }
   if (b.dataset.more === "browse") { state.browsePage++; renderBrowse(true); return; }
 
+  if (b.dataset.mmshow) { const t = BY_ID[b.dataset.mmshow]; closeDrawer(); state.tab = "map"; state.mapMode = "movies"; renderAll(); setTimeout(() => window.TSMovieMap.focus(t.i), 350); return; }
+  if (b.dataset.mapmode) { state.mapMode = b.dataset.mapmode; renderMap(); return; }
+  if (b.dataset.mmlayer) { const on = !window.TSMovieMap.layers()[b.dataset.mmlayer]; window.TSMovieMap.setLayer(b.dataset.mmlayer, on); b.classList.toggle("is-on", on); return; }
+  if (b.dataset.mmzoom) { const z = b.dataset.mmzoom; z === "home" ? window.TSMovieMap.home() : window.TSMovieMap.zoom(z === "in" ? 1.7 : 1 / 1.7); return; }
+  if (b.dataset.mmregion) { window.TSMovieMap.flyRegion(+b.dataset.mmregion); return; }
+  if (b.dataset.mmpick) { $("#mmSugg").hidden = true; $("#mmQ").value = BY_ID[b.dataset.mmpick].title; window.TSMovieMap.focus(BY_ID[b.dataset.mmpick].i); return; }
   if (b.dataset.kind) { state.mapKind = b.dataset.kind; renderMap(); return; }
   if (b.dataset.seen) { state.mapSeen = b.dataset.seen; renderMap(); return; }
   if (b.dataset.place) { state.mapSel = b.dataset.place; state.mapMulti = null; renderMap(); return; }
@@ -1280,6 +1351,14 @@ document.addEventListener("input", ev => {
     out.textContent = k === "quality" ? v.toFixed(1) + "×" : Math.round(v * 100) + "%";
     return;
   }
+  if (el.id === "mmQ") {
+    const q = el.value.trim().toLowerCase(), box = $("#mmSugg");
+    if (q.length < 2) { box.hidden = true; return; }
+    const hits = TITLES.filter(t => t.title.toLowerCase().includes(q)).sort((a, b) => (b.title.toLowerCase().startsWith(q) - a.title.toLowerCase().startsWith(q)) || (b.reach - a.reach)).slice(0, 8);
+    box.innerHTML = hits.map(t => `<button type="button" data-mmpick="${t.id}"><span>${esc(t.title)}</span><span class="n">${yearLabel(t)} · ${t.t === "movie" ? "film" : "series"}</span></button>`).join("") || `<button type="button" disabled><span>No title matches</span></button>`;
+    box.hidden = false;
+    return;
+  }
   if (el.id === "q") { state.filters.q = el.value; clearTimeout(rangeTimer); rangeTimer = setTimeout(renderBrowseKeepFocus, 180); return; }
   if (el.type === "range" && el.closest("#filters")) {
     const map = { minRt: "minRt", minMc: "minMc", yearFrom: "yearFrom", yearTo: "yearTo" };
@@ -1302,6 +1381,7 @@ function renderBrowseKeepFocus() {
   if (pos != null && el.setSelectionRange) { try { el.setSelectionRange(pos, pos); } catch (e) { /* non-text input */ } }
 }
 document.addEventListener("keydown", ev => {
+  if (ev.key === "Enter" && ev.target.id === "mmQ") { const first = $("#mmSugg [data-mmpick]"); if (first) first.click(); ev.preventDefault(); return; }
   if (ev.key === "Escape" && !$("#player").hidden) return closeTrailer();
   if (ev.key === "Escape" && state.drawerId) return closeDrawer();
   if (state.tab !== "rate" || state.drawerId) return;
@@ -1316,7 +1396,7 @@ document.addEventListener("keydown", ev => {
     if (btn) btn.click();
   }
 });
-document.addEventListener("click", ev => { if (!ev.target.closest(".adder")) $$(".sugg").forEach(s => { s.hidden = true; }); }, true);
+document.addEventListener("click", ev => { if (!ev.target.closest(".adder, .mm-search")) $$(".sugg").forEach(s => { s.hidden = true; }); }, true);
 
 document.addEventListener("load", ev => {
   const el = ev.target;

@@ -85,6 +85,30 @@ Two consequences worth knowing about:
 Because the summaries are CC BY-SA, `data/extra.json` carries a share-alike
 obligation — see [`data/README.md`](data/README.md). The code is MIT.
 
+## The movie map
+
+The Map tab opens on every title in the library laid out by similarity: films
+and series that share genres, moods, directors, cast, language, country and era
+sit together, in 46 named neighbourhoods ("Korean · mystery · thriller series",
+"Japanese · anime · fantasy series"…). Each person's ratings are ringed in their
+seat colour and the pair's best joint picks are white, so you can see where the
+two tastes overlap. Pan, zoom or pinch, search for a title to fly to it, tap a
+dot to open it. Every title's details also gain a "More like this" row from the
+same computation.
+
+`tools/build_map.py` builds it from `data/titles.json`: TF-IDF-weighted feature
+blocks, truncated SVD and UMAP for the layout, HDBSCAN for the neighbourhoods,
+and nearest neighbours on the full profiles (re-ranked with a light preference
+for acclaimed, well-known titles). It is derived only from CC0 data, so
+`data/map.json` is committed. It needs numpy, scikit-learn and umap-learn:
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install numpy scikit-learn umap-learn
+.venv/bin/python tools/build_map.py
+```
+
+Inspired by Mikey Guinness's [Movie Map](https://mikeyguinness.com/projects/movie-map/).
+
 ## Posters, trailers and where to watch (TMDB)
 
 Posters, backdrops, official trailers and per-country streaming availability

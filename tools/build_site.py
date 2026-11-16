@@ -165,6 +165,7 @@ def main():
     titles = emit("data", "titles", "json", (ROOT / "data" / "titles.json").read_bytes())
     extra = emit("data", "extra", "json", (ROOT / "data" / "extra.json").read_bytes())
     world = emit("data", "world", "js", (ROOT / "data" / "world.js").read_bytes())
+    movie_map = emit("data", "map", "json", (ROOT / "data" / "map.json").read_bytes())
 
     # ---- static files that keep their names
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
@@ -172,7 +173,7 @@ def main():
         shutil.copy2(ROOT / f, OUT / f)
 
     # ---- the page
-    assets = {"titles": titles, "extra": extra, "world": world, "sw": "sw.js"}
+    assets = {"titles": titles, "extra": extra, "world": world, "map": movie_map, "sw": "sw.js"}
     tmdb_precache = []
     emit_tmdb(assets, tmdb_precache)
     html = re.sub(r"<script>window\.TS_ASSETS = .*?</script>",
