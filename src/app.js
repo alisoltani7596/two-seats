@@ -481,6 +481,7 @@ function posterHTML(t, opts) {
     inner = `<span class="p-k">${t.t === "movie" ? "Film" : "Series"}</span>`
       + `<span class="p-y">${yearLabel(t)}</span>`
       + (dots ? `<span class="p-dots" title="Rated">${dots}</span>` : "")
+      + awardsBadge(t)
       + `<span class="p-t${titleSizeClass(t.title)}">${esc(t.title)}</span>`
       + `<span class="p-s">${esc(t.director.slice(0, 2).join(", ") || t.genres.slice(0, 2).join(", "))}</span>`;
   }
@@ -570,7 +571,7 @@ function syncChrome() {
 }
 function renderTab() {
   if (!state.libReady) return;   // skeletons stay up until the library lands
-  ({ match: renderMatch, rate: renderRate, browse: renderBrowse, map: renderMap, ask: renderAskTab, you: renderYou }[state.tab] || renderMatch)();
+  ({ match: renderMatch, rate: renderRate, browse: renderBrowse, map: renderMap, ask: renderAskTab, you: renderYou, awards: renderAwards }[state.tab] || renderMatch)();
 }
 
 // ---------------------------------------------------------------- match
@@ -652,15 +653,20 @@ function renderMatch() {
   // New releases: a weeks-old film has no track record in the taste model or
   // with critics yet, so it rarely reaches the top ten on fit alone. Rank this
   // row by how big the release is as well as how well it suits the audience.
+  const noms = AWARDS ? recs.filter(t => AW_NOMS[t.id] && t.id !== recs[0].id).slice(0, 12) : [];
+  if (noms.length >= 4) {
+    out += `<section class="sec"><div class="sec-head"><h2>${esc(AWARDS.short)} nominees</h2><span class="why">best fit first</span><button type="button" class="link sec-more" data-tab="awards">Every category <svg class="ic"><use href="#i-chev"/></svg></button></div><div class="rail">${noms.map(t => cardHTML(t)).join("")}</div></section>`;
+  }
+  const shown = new Set(noms.map(t => t.id));
   const thisYear = new Date().getFullYear();
-  const fresh = recs.filter(t => t.year >= thisYear - 1 && t.id !== recs[0].id)
+  const fresh = recs.filter(t => t.year >= thisYear - 1 && t.id !== recs[0].id && !shown.has(t.id))
     .map(t => [t, c.scores[t.id].total + reachNorm(t) * 1.6 + (t.year === thisYear ? 0.5 : 0)])
     .sort((x, y) => y[1] - x[1]).slice(0, 14).map(x => x[0]);
   if (fresh.length >= 4) {
     out += `<section class="sec"><div class="sec-head"><h2>New releases</h2><span class="why">${thisYear - 1}–${thisYear}, biggest and best-fitting first</span></div><div class="rail">${fresh.map(t => cardHTML(t)).join("")}</div></section>`;
   }
   out += `<section class="sec"><div class="sec-head"><h2>Up next</h2><span class="count">${(recs.length - 1).toLocaleString()} more candidates</span></div><div class="run">${recs.slice(1, 11).map((t, i) => runRowHTML(t, c, i + 2)).join("")}</div></section>`;
-  const used = new Set(recs.slice(0, 11).concat(fresh).map(t => t.id));
+  const used = new Set(recs.slice(0, 11).concat(fresh, noms).map(t => t.id));
   for (const g of GENRE_ORDER) {
     const items = recs.filter(t => !used.has(t.id) && t.genres.includes(g)).slice(0, 12);
     if (items.length < 4) continue;
@@ -671,6 +677,88 @@ function renderMatch() {
     else if (affA > 0.4) why = "you rate this well";
     out += `<section class="sec"><div class="sec-head"><h2>${esc(g)}</h2>${why ? `<span class="why">${esc(why)}</span>` : ""}</div><div class="rail">${items.map(t => cardHTML(t)).join("")}</div></section>`;
   }
+  body.innerHTML = out;
+}
+
+// ---------------------------------------------------------------- awards
+// The season's nominees (data/awards.json, from Wikipedia), joined to the
+// library by Wikidata id. AW_NOMS: title id → [{cat, kind, person, role, winner}].
+let AWARDS = null, AW_NOMS = {};
+function indexAwards(a) {
+  AWARDS = a; AW_NOMS = {};
+  for (const k of a.categories) for (const n of k.nominees) {
+    const t = n.qid && BY_QID[n.qid];
+    if (t) (AW_NOMS[t.id] || (AW_NOMS[t.id] = [])).push({ cat: k.name, kind: k.kind, person: n.person, role: n.role, winner: n.winner });
+  }
+}
+const shortCat = name => name.replace(/^Best /, "");
+function fmtDay(iso, opts) { return new Date(iso + "T12:00:00").toLocaleDateString(undefined, opts || { day: "numeric", month: "long" }); }
+function awardsWhen() {
+  const days = Math.ceil((new Date(AWARDS.date + "T12:00:00") - new Date()) / 864e5);
+  const day = fmtDay(AWARDS.date, { weekday: "long", day: "numeric", month: "long" });
+  return days > 1 ? `The ceremony is on ${day}, ${days} days from now` : days === 1 ? `The ceremony is tomorrow, ${day}` : days === 0 ? "The ceremony is tonight" : `The ceremony was held on ${day}`;
+}
+function awardsBadge(t) {
+  const n = AW_NOMS[t.id];
+  if (!n) return "";
+  const won = n.filter(x => x.winner).length;
+  const label = won ? `${won} won` : `${n.length}`;
+  return `<span class="p-aw${won ? " won" : ""}" title="${esc(AWARDS.short)}: ${n.length} nomination${n.length === 1 ? "" : "s"}${won ? `, ${won} won` : ""}"><svg class="ic"><use href="#i-award"/></svg>${label}</span>`;
+}
+function awardRowHTML(n, t, pick, c) {
+  const who = [n.person, n.role ? `as ${n.role}` : ""].filter(Boolean).join(" ");
+  const tag = n.winner ? `<span class="aw-tag won"><svg class="ic"><use href="#i-award"/></svg>Won</span>` : pick ? `<span class="aw-tag">${pick}</span>` : "";
+  if (!t) return `<div class="aw-row is-off"><span class="aw-ph"></span><span class="aw-main"><span class="aw-t">${esc(n.title)}</span>${who ? `<span class="aw-who">${esc(who)}</span>` : ""}</span><span class="aw-side"><span class="aw-na">not in the library yet</span></span></div>`;
+  const sc = c.scores[t.id], e = getEntry(t.id);
+  const dots = seatsOn().filter(s => e.w[s]).map(s => `<i class="${s}"></i>`).join("");
+  return `<button type="button" class="aw-row${pick ? " is-pick" : ""}${n.winner ? " is-won" : ""}" data-open="${t.id}">
+    ${posterHTML(t, { tag: "span", bare: true, size: "mini" })}
+    <span class="aw-main"><span class="aw-t">${esc(t.title)}${dots ? `<span class="aw-dots" title="Rated">${dots}</span>` : ""}</span>${who ? `<span class="aw-who">${esc(who)}</span>` : ""}</span>
+    <span class="aw-side">${tag}<span title="${esc(gaugeLabel(sc, c))}">${gaugeHTML(sc)}</span></span>
+  </button>`;
+}
+function renderAwards() {
+  const body = $("#awardsBody");
+  if (!AWARDS) {
+    body.innerHTML = state.awardsFailed ? `<div class="empty">The nominee list didn't load. Check the connection and reload.</div>` : `<div class="skel skel-row"></div><div class="skel skel-row"></div>`;
+    return;
+  }
+  const c = profiles();
+  const rated = c.a.movie.n + c.b.movie.n > 0, pair = !solo() && state.who === "both";
+  const won = AWARDS.categories.some(k => k.nominees.some(n => n.winner));
+  $("#awEyebrow").textContent = AWARDS.short;
+  $("#awTitle").textContent = won ? "The winners, and how they suit you" : pair ? "This season's nominees, ranked for you two" : "This season's nominees, ranked for you";
+  $("#awLede").textContent = `${awardsWhen()}; nominations were announced on ${fmtDay(AWARDS.nominated)}. `
+    + (rated ? `Every nominee carries its fit${pair ? " for each of you" : ""}, and each category marks the one ${pair ? "you'd both" : "you'd"} most likely enjoy.`
+             : "Rate a few titles and every category will mark the nominee you'd most likely enjoy. Until then the marks follow the reviews.");
+  const kinds = state.type === "movie" ? ["film"] : state.type === "series" ? ["tv"] : ["film", "tv"];
+  const cats = AWARDS.categories.filter(k => kinds.includes(k.kind));
+  const ids = [...new Set(cats.flatMap(k => k.nominees.map(n => n.qid && BY_QID[n.qid]).filter(Boolean).map(t => t.id)))];
+  const nomTitles = ids.map(id => BY_ID[id]);
+  const total = id => c.scores[id].total;
+  let out = "";
+  const bets = nomTitles.filter(t => kidsOK(t) && openFor(getEntry(t.id), state.who)).sort((x, y) => total(y.id) - total(x.id)).slice(0, 12);
+  if (bets.length) {
+    out += `<section class="sec"><div class="sec-head"><h2>${rated ? "Your best bets" : "Best reviewed nominees"}</h2><span class="why">${rated ? "nominees you haven't seen, best fit first" : "rate a few titles to make this personal"}</span></div><div class="rail">${bets.map(t => cardHTML(t)).join("")}</div></section>`;
+  }
+  const inScope = id => AW_NOMS[id].filter(n => kinds.includes(n.kind)).length;
+  const top = nomTitles.map(t => [t, inScope(t.id)]).filter(x => x[1] >= 3).sort((x, y) => y[1] - x[1] || total(y[0].id) - total(x[0].id)).slice(0, 10);
+  if (top.length) {
+    out += `<section class="sec"><div class="sec-head"><h2>Most nominated</h2></div><div class="aw-top">${top.map(([t, n]) => `<button type="button" class="aw-chip" data-open="${t.id}">${posterHTML(t, { tag: "span", bare: true, size: "mini" })}<span><span class="aw-t">${esc(t.title)}</span><span class="aw-n"><b>${n}</b> nominations</span></span></button>`).join("")}</div></section>`;
+  }
+  for (const kind of kinds) {
+    const group = cats.filter(k => k.kind === kind);
+    if (!group.length) continue;
+    out += `<section class="sec"><div class="sec-head"><h2>${kind === "film" ? "Film" : "Television"}</h2><span class="count">${group.length} categories</span></div><div class="aw-grid">`;
+    for (const k of group) {
+      let best = null;
+      for (const n of k.nominees) { const t = n.qid && BY_QID[n.qid]; if (t && (!best || total(t.id) > total(best.id))) best = t; }
+      const pickLabel = rated ? (pair ? "Your pick" : "Your pick") : "Best reviewed";
+      out += `<article class="aw-cat"><h3>${esc(shortCat(k.name))}</h3>${k.nominees.map(n => { const t = n.qid && BY_QID[n.qid]; return awardRowHTML(n, t, t && best && t.id === best.id && !won ? pickLabel : "", c); }).join("")}</article>`;
+    }
+    out += `</div></section>`;
+  }
+  out += `<p class="aw-src">Nominations from Wikipedia's <a href="${esc(AWARDS.source)}" target="_blank" rel="noopener">${esc(AWARDS.ceremony)}</a> article (CC BY-SA 4.0); the official list is at <a href="https://goldenglobes.com/" target="_blank" rel="noopener">goldenglobes.com</a>. Fit is this app's estimate from your ratings, not a forecast of who wins.</p>`;
   body.innerHTML = out;
 }
 
@@ -1149,6 +1237,7 @@ function renderDrawer() {
     </div>
     <div class="d-body">
       ${t.hook ? `<div class="d-sec"><div class="d-hook">${esc(t.hook)}</div><p class="d-src">Adapted from the <a href="${L.wiki}" target="_blank" rel="noopener">Wikipedia article</a> under CC BY-SA 4.0.</p></div>` : ""}
+      ${AW_NOMS[t.id] ? `<div class="d-sec"><h3>${esc(AWARDS.short)}</h3><ul class="d-aw">${AW_NOMS[t.id].map(n => `<li${n.winner ? ' class="won"' : ""}><svg class="ic"><use href="#i-award"/></svg><span>${n.winner ? "<b>Won</b> · " : ""}${esc(shortCat(n.cat))}${n.person && n.person !== t.title ? `<span class="hint"> · ${esc(n.person)}</span>` : ""}</span></li>`).join("")}</ul><button type="button" class="link" data-awgo>See every category</button></div>` : ""}
       ${why ? `<div class="d-sec"><h3>Why it's here</h3><div class="d-why">${why}</div></div>` : ""}
       ${whereFull(t)}
       <div class="d-sec"><h3>Fit</h3><div class="d-fit">${gaugeHTML(sc, true)}${fitLegendHTML(sc, c)}</div></div>
@@ -1210,6 +1299,7 @@ document.addEventListener("click", ev => {
   if (b.dataset.deckseat) { state.deck.seat = b.dataset.deckseat; state.deck.history = []; save(); renderRate(); return; }
   if (b.dataset.type) { state.type = b.dataset.type; save(); renderAll(); return; }
   if (b.dataset.tab) { state.tab = b.dataset.tab; renderAll(); return; }
+  if (b.hasAttribute("data-awgo")) { closeDrawer(); state.tab = "awards"; renderAll(); window.scrollTo(0, 0); return; }
   if (b.dataset.sharewho) { state.shareWho = b.dataset.sharewho; renderYou(); return; }
   if (b.id === "makeShare") return makeShareLink();
 
@@ -1589,6 +1679,13 @@ async function boot() {
     $("#app").hidden = false;
     renderAll();
   }
+
+  // The season's awards nominees: small, and only needed once the library is in.
+  window.TSData.loadAwards().then(a => {
+    indexAwards(a);
+    if (!$("#app").hidden && ["awards", "match", "browse"].includes(state.tab)) renderTab();
+    if (state.drawerId) renderDrawer();
+  }).catch(() => { state.awardsFailed = true; if (state.tab === "awards") renderAwards(); });
 
   // Posters, trailers and availability from TMDB, when this build has them.
   window.TSData.loadMedia(TITLES).then(ok => {

@@ -166,6 +166,10 @@ def main():
     extra = emit("data", "extra", "json", (ROOT / "data" / "extra.json").read_bytes())
     world = emit("data", "world", "js", (ROOT / "data" / "world.js").read_bytes())
     movie_map = emit("data", "map", "json", (ROOT / "data" / "map.json").read_bytes())
+    # Awards: only what the page shows (the build-time "missing" list stays behind)
+    aw = json.loads((ROOT / "data" / "awards.json").read_text())
+    aw.pop("missing", None)
+    awards = emit("data", "awards", "json", json.dumps(aw, ensure_ascii=False, separators=(",", ":")).encode())
 
     # ---- static files that keep their names
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
@@ -173,7 +177,7 @@ def main():
         shutil.copy2(ROOT / f, OUT / f)
 
     # ---- the page
-    assets = {"titles": titles, "extra": extra, "world": world, "map": movie_map, "sw": "sw.js"}
+    assets = {"titles": titles, "extra": extra, "world": world, "map": movie_map, "awards": awards, "sw": "sw.js"}
     tmdb_precache = []
     emit_tmdb(assets, tmdb_precache)
     html = re.sub(r"<script>window\.TS_ASSETS = .*?</script>",
@@ -185,7 +189,7 @@ def main():
     (OUT / "index.html").write_text(html)
 
     # ---- service worker
-    precache = ["./", css_name, js_name, titles, extra,
+    precache = ["./", css_name, js_name, titles, extra, awards,
                 "assets/fonts/bricolage.woff2", "assets/fonts/geist.woff2", "assets/fonts/geist-mono.woff2",
                 "assets/favicon.svg", "assets/apple-touch-icon.png", "assets/icon-512.png", "manifest.webmanifest"] + tmdb_precache
     version = digest("".join(precache).encode() + html.encode())

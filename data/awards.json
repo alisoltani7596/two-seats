@@ -1,0 +1,1273 @@
+{
+ "v": 1,
+ "ceremony": "84th Golden Globe Awards",
+ "short": "Golden Globes 2027",
+ "nominated": "2026-12-07",
+ "date": "2027-01-10",
+ "source": "https://en.wikipedia.org/w/index.php?oldid=1391887869",
+ "categories": [
+  {
+   "name": "Best Motion Picture – Drama",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "All of a Sudden",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 137946980
+    },
+    {
+     "title": "Club Kid",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 139042812
+    },
+    {
+     "title": "Fjord",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 137652478
+    },
+    {
+     "title": "La bola negra",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 134548431
+    },
+    {
+     "title": "The Odyssey",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 131547207
+    },
+    {
+     "title": "Possible Love",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 137843740
+    }
+   ]
+  },
+  {
+   "name": "Best Motion Picture – Musical or Comedy",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "The Debut",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 133885802
+    },
+    {
+     "title": "I Play Rocky",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 136524973
+    },
+    {
+     "title": "The Invite",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 134083296
+    },
+    {
+     "title": "Obsession",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 136163067
+    },
+    {
+     "title": "Project Hail Mary",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 107105860
+    },
+    {
+     "title": "Wild Horse Nine",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 133341572
+    }
+   ]
+  },
+  {
+   "name": "Best Motion Picture – Animated",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "Coyote vs. Acme",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 106392679
+    },
+    {
+     "title": "Iron Boy",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 139623089
+    },
+    {
+     "title": "Ray Gunn",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 126722991
+    },
+    {
+     "title": "Tangles",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 139595112
+    },
+    {
+     "title": "Toy Story 5",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 113641997
+    },
+    {
+     "title": "Wildwood",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 123058740
+    }
+   ]
+  },
+  {
+   "name": "Best Motion Picture – Non-English Language",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "All of a Sudden",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 137946980
+    },
+    {
+     "title": "Fatherland",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 135825188
+    },
+    {
+     "title": "Fjord",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 137652478
+    },
+    {
+     "title": "La bola negra",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 134548431
+    },
+    {
+     "title": "Minotaur",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 137612975
+    },
+    {
+     "title": "Possible Love",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 137843740
+    }
+   ]
+  },
+  {
+   "name": "Best Male Actor in a Motion Picture – Drama",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "The Odyssey",
+     "person": "Matt Damon",
+     "role": "Odysseus",
+     "winner": false,
+     "qid": 131547207
+    },
+    {
+     "title": "Behemoth!",
+     "person": "Pedro Pascal",
+     "role": "Alex Serian",
+     "winner": false,
+     "qid": 136706560
+    },
+    {
+     "title": "Primetime",
+     "person": "Robert Pattinson",
+     "role": "Chris Hansen",
+     "winner": false,
+     "qid": 133273688
+    },
+    {
+     "title": "Elsinore",
+     "person": "Andrew Scott",
+     "role": "Ian Charleson",
+     "winner": false,
+     "qid": 137722359
+    },
+    {
+     "title": "Fjord",
+     "person": "Sebastian Stan",
+     "role": "Mihai Gheorghiu",
+     "winner": false,
+     "qid": 137652478
+    },
+    {
+     "title": "The Only Living Pickpocket in New York",
+     "person": "John Turturro",
+     "role": "Harry Lehman",
+     "winner": false,
+     "qid": 134114136
+    }
+   ]
+  },
+  {
+   "name": "Best Female Actor in a Motion Picture – Drama",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "Disclosure Day",
+     "person": "Emily Blunt",
+     "role": "Margaret Fairchild",
+     "winner": false,
+     "qid": 126683577
+    },
+    {
+     "title": "All of a Sudden",
+     "person": "Virginie Efira",
+     "role": "Marie-Lou Fontaine",
+     "winner": false,
+     "qid": 137946980
+    },
+    {
+     "title": "Rose",
+     "person": "Sandra Hüller",
+     "role": "Rose",
+     "winner": false,
+     "qid": 136458718
+    },
+    {
+     "title": "Possible Love",
+     "person": "Jeon Do-yeon",
+     "role": "Ahn Mi-ok",
+     "winner": false,
+     "qid": 137843740
+    },
+    {
+     "title": "Fjord",
+     "person": "Renate Reinsve",
+     "role": "Lisbet Gheorghiu",
+     "winner": false,
+     "qid": 137652478
+    },
+    {
+     "title": "Gentle Monster",
+     "person": "Léa Seydoux",
+     "role": "Lucy Weiss",
+     "winner": false,
+     "qid": 136335212
+    }
+   ]
+  },
+  {
+   "name": "Best Male Actor in a Motion Picture – Musical or Comedy",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "Artificial",
+     "person": "Yura Borisov",
+     "role": "Ilya Sutskever",
+     "winner": false,
+     "qid": 135267913
+    },
+    {
+     "title": "Digger",
+     "person": "Tom Cruise",
+     "role": "Digger Rockwell / Curtis Markson",
+     "winner": false,
+     "qid": 129677718
+    },
+    {
+     "title": "Project Hail Mary",
+     "person": "Ryan Gosling",
+     "role": "Dr. Ryland Grace",
+     "winner": false,
+     "qid": 107105860
+    },
+    {
+     "title": "I Play Rocky",
+     "person": "Anthony Ippolito",
+     "role": "Sylvester Stallone",
+     "winner": false,
+     "qid": 136524973
+    },
+    {
+     "title": "Wild Horse Nine",
+     "person": "John Malkovich",
+     "role": "Chris Carlisle",
+     "winner": false,
+     "qid": 133341572
+    },
+    {
+     "title": "The Invite",
+     "person": "Seth Rogen",
+     "role": "Joe",
+     "winner": false,
+     "qid": 134083296
+    }
+   ]
+  },
+  {
+   "name": "Best Female Actor in a Motion Picture – Musical or Comedy",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "Wicker",
+     "person": "Olivia Colman",
+     "role": "the Fisherwoman",
+     "winner": false,
+     "qid": 136428321
+    },
+    {
+     "title": "Teenage Sex and Death at Camp Miasma",
+     "person": "Hannah Einbinder",
+     "role": "Kris Williams",
+     "winner": false,
+     "qid": 134434223
+    },
+    {
+     "title": "The Debut",
+     "person": "Julianne Moore",
+     "role": "Mona Friedman",
+     "winner": false,
+     "qid": 133885802
+    },
+    {
+     "title": "Obsession",
+     "person": "Inde Navarrette",
+     "role": "Nikki Freeman",
+     "winner": false,
+     "qid": 136163067
+    },
+    {
+     "title": "The Invite",
+     "person": "Olivia Wilde",
+     "role": "Angela",
+     "winner": false,
+     "qid": 134083296
+    },
+    {
+     "title": "The Drama",
+     "person": "Zendaya",
+     "role": "Emma Harwood",
+     "winner": false,
+     "qid": 130590402
+    }
+   ]
+  },
+  {
+   "name": "Best Supporting Male Actor in a Motion Picture",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "Artificial",
+     "person": "Andrew Garfield",
+     "role": "Sam Altman",
+     "winner": false,
+     "qid": 135267913
+    },
+    {
+     "title": "The Debut",
+     "person": "Paul Giamatti",
+     "role": "Jerry Blankenbuehler",
+     "winner": false,
+     "qid": 133885802
+    },
+    {
+     "title": "La bola negra",
+     "person": "Guitarricadelafuente",
+     "role": "Sebastián Azcuna",
+     "winner": false,
+     "qid": 134548431
+    },
+    {
+     "title": "The Odyssey",
+     "person": "John Leguizamo",
+     "role": "Eumaeus",
+     "winner": false,
+     "qid": 131547207
+    },
+    {
+     "title": "The Invite",
+     "person": "Edward Norton",
+     "role": "Howard \"Hawk\" Kelly",
+     "winner": false,
+     "qid": 134083296
+    },
+    {
+     "title": "Wild Horse Nine",
+     "person": "Sam Rockwell",
+     "role": "Lee Chesterfield",
+     "winner": false,
+     "qid": 133341572
+    }
+   ]
+  },
+  {
+   "name": "Best Supporting Female Actor in a Motion Picture",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "The Invite",
+     "person": "Penélope Cruz",
+     "role": "Pina",
+     "winner": false,
+     "qid": 134083296
+    },
+    {
+     "title": "The Odyssey",
+     "person": "Anne Hathaway",
+     "role": "Penelope",
+     "winner": false,
+     "qid": 131547207
+    },
+    {
+     "title": "Fatherland",
+     "person": "Sandra Hüller",
+     "role": "Erika Mann",
+     "winner": false,
+     "qid": 135825188
+    },
+    {
+     "title": "The Odyssey",
+     "person": "Samantha Morton",
+     "role": "Circe",
+     "winner": false,
+     "qid": 131547207
+    },
+    {
+     "title": "Tender Loving Care",
+     "person": "Kate O'Flynn",
+     "role": "Amy",
+     "winner": false,
+     "qid": 140570558
+    },
+    {
+     "title": "All of a Sudden",
+     "person": "Tao Okamoto",
+     "role": "Mari Morisaki",
+     "winner": false,
+     "qid": 137946980
+    }
+   ]
+  },
+  {
+   "name": "Best Director",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "La bola negra",
+     "person": "Javier Ambrossi and Javier Calvo",
+     "role": null,
+     "winner": false,
+     "qid": 134548431
+    },
+    {
+     "title": "The Debut",
+     "person": "Jesse Eisenberg",
+     "role": null,
+     "winner": false,
+     "qid": 133885802
+    },
+    {
+     "title": "Digger",
+     "person": "Alejandro González Iñárritu",
+     "role": null,
+     "winner": false,
+     "qid": 129677718
+    },
+    {
+     "title": "Wild Horse Nine",
+     "person": "Martin McDonagh",
+     "role": null,
+     "winner": false,
+     "qid": 133341572
+    },
+    {
+     "title": "The Odyssey",
+     "person": "Christopher Nolan",
+     "role": null,
+     "winner": false,
+     "qid": 131547207
+    },
+    {
+     "title": "The Invite",
+     "person": "Olivia Wilde",
+     "role": null,
+     "winner": false,
+     "qid": 134083296
+    }
+   ]
+  },
+  {
+   "name": "Best Screenplay",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "La bola negra",
+     "person": "Javier Ambrossi and Javier Calvo and Alberto Conejero",
+     "role": null,
+     "winner": false,
+     "qid": 134548431
+    },
+    {
+     "title": "The Debut",
+     "person": "Jesse Eisenberg",
+     "role": null,
+     "winner": false,
+     "qid": 133885802
+    },
+    {
+     "title": "All of a Sudden",
+     "person": "Ryusuke Hamaguchi",
+     "role": null,
+     "winner": false,
+     "qid": 137946980
+    },
+    {
+     "title": "Possible Love",
+     "person": "Lee Chang-dong and Oh Jung-mi",
+     "role": null,
+     "winner": false,
+     "qid": 137843740
+    },
+    {
+     "title": "Wild Horse Nine",
+     "person": "Martin McDonagh",
+     "role": null,
+     "winner": false,
+     "qid": 133341572
+    },
+    {
+     "title": "The Invite",
+     "person": "Will McCormack and Rashida Jones",
+     "role": null,
+     "winner": false,
+     "qid": 134083296
+    }
+   ]
+  },
+  {
+   "name": "Best Original Score",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "Artificial",
+     "person": "Damon Albarn",
+     "role": null,
+     "winner": false,
+     "qid": 135267913
+    },
+    {
+     "title": "Behemoth!",
+     "person": "The Behemoth! Collective",
+     "role": null,
+     "winner": false,
+     "qid": 136706560
+    },
+    {
+     "title": "The Odyssey",
+     "person": "Ludwig Göransson",
+     "role": null,
+     "winner": false,
+     "qid": 131547207
+    },
+    {
+     "title": "Project Hail Mary",
+     "person": "Daniel Pemberton",
+     "role": null,
+     "winner": false,
+     "qid": 107105860
+    },
+    {
+     "title": "La bola negra",
+     "person": "Raül Refree",
+     "role": null,
+     "winner": false,
+     "qid": 134548431
+    },
+    {
+     "title": "Dune: Part Three",
+     "person": "Hans Zimmer",
+     "role": null,
+     "winner": false,
+     "qid": 124714245
+    }
+   ]
+  },
+  {
+   "name": "Cinematic and Box Office Achievement",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "Backrooms",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 125131076
+    },
+    {
+     "title": "Godzilla Minus Zero",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 136700760
+    },
+    {
+     "title": "Michael",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 116677364
+    },
+    {
+     "title": "Obsession",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 136163067
+    },
+    {
+     "title": "The Odyssey",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 131547207
+    },
+    {
+     "title": "Spider-Man: Brand New Day",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 113244935
+    },
+    {
+     "title": "Toy Story 5",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 113641997
+    },
+    {
+     "title": "You Can See Everything",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 141336617
+    }
+   ]
+  },
+  {
+   "name": "Best Original Song",
+   "kind": "film",
+   "nominees": [
+    {
+     "title": "Toy Story 5",
+     "person": "\"I Knew It, I Knew You\" (Taylor Swift and Jack Antonoff)",
+     "role": null,
+     "winner": false,
+     "qid": 113641997
+    },
+    {
+     "title": "La bola negra",
+     "person": "\"La Nieve\" (Guitarricadelafuente and Raül Refree)",
+     "role": null,
+     "winner": false,
+     "qid": 134548431
+    },
+    {
+     "title": "Wildwood",
+     "person": "\"The Better Part of Bravery\" (Colin Meloy)",
+     "role": null,
+     "winner": false,
+     "qid": 123058740
+    },
+    {
+     "title": "The Debut",
+     "person": "\"This City May Have Chewed Me Up (But It Hasn't Spit Me Out)\" (Jesse Eisenberg)",
+     "role": null,
+     "winner": false,
+     "qid": 133885802
+    },
+    {
+     "title": "The Odyssey",
+     "person": "\"When I'm Home\" (James Blake, Ludwig Göransson, Travis Scott, Christopher Nolan)",
+     "role": null,
+     "winner": false,
+     "qid": 131547207
+    },
+    {
+     "title": "Behemoth!",
+     "person": "\"Your God is Sleeping\" (Lukas Frank)",
+     "role": null,
+     "winner": false,
+     "qid": 136706560
+    }
+   ]
+  },
+  {
+   "name": "Best Television Series – Drama",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "Carrie",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 133852728
+    },
+    {
+     "title": "The Diplomat",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 117425241
+    },
+    {
+     "title": "Furious",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 140517950
+    },
+    {
+     "title": "A Knight of the Seven Kingdoms",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 120277524
+    },
+    {
+     "title": "The Pitt",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 131431817
+    },
+    {
+     "title": "Slow Horses",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 104880809
+    }
+   ]
+  },
+  {
+   "name": "Best Television Series – Musical or Comedy",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "The Bear",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 112761982
+    },
+    {
+     "title": "Hacks",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 106819328
+    },
+    {
+     "title": "Margo's Got Money Troubles",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 124468008
+    },
+    {
+     "title": "Only Murders in the Building",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 104007235
+    },
+    {
+     "title": "Spider-Noir",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 123956515
+    },
+    {
+     "title": "Widow's Bay",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 136498700
+    }
+   ]
+  },
+  {
+   "name": "Best Limited Series, Anthology Series, or Motion Picture Made for Television",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "Bait",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 130342760
+    },
+    {
+     "title": "Beef",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 112168983
+    },
+    {
+     "title": "DTF St. Louis",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 135984044
+    },
+    {
+     "title": "East of Eden",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 130633026
+    },
+    {
+     "title": "Half Man",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 132644669
+    },
+    {
+     "title": "Love Story: John F. Kennedy Jr. & Carolyn Bessette",
+     "person": null,
+     "role": null,
+     "winner": false,
+     "qid": 134430340
+    }
+   ]
+  },
+  {
+   "name": "Best Male Actor in a Television Series – Drama",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "Paradise",
+     "person": "Sterling K. Brown",
+     "role": "Xavier Collins",
+     "winner": false,
+     "qid": 126126253
+    },
+    {
+     "title": "Sugar",
+     "person": "Colin Farrell",
+     "role": "John Sugar",
+     "winner": false,
+     "qid": 113696648
+    },
+    {
+     "title": "MobLand",
+     "person": "Tom Hardy",
+     "role": "Harry DaSouza",
+     "winner": false,
+     "qid": 131324617
+    },
+    {
+     "title": "Slow Horses",
+     "person": "Gary Oldman",
+     "role": "Jackson Lamb",
+     "winner": false,
+     "qid": 104880809
+    },
+    {
+     "title": "The Diplomat",
+     "person": "Rufus Sewell",
+     "role": "Hal Wyler",
+     "winner": false,
+     "qid": 117425241
+    },
+    {
+     "title": "The Pitt",
+     "person": "Noah Wyle",
+     "role": "Dr. Michael \"Robby\" Robinavitch",
+     "winner": false,
+     "qid": 131431817
+    }
+   ]
+  },
+  {
+   "name": "Best Female Actor in a Television Series – Drama",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "The Gilded Age",
+     "person": "Carrie Coon",
+     "role": "Bertha Russell",
+     "winner": false,
+     "qid": 48816554
+    },
+    {
+     "title": "The Testaments",
+     "person": "Chase Infiniti",
+     "role": "Agnes MacKenzie",
+     "winner": false,
+     "qid": 137357617
+    },
+    {
+     "title": "The Madison",
+     "person": "Michelle Pfeiffer",
+     "role": "Stacy Clyburn",
+     "winner": false,
+     "qid": 131461120
+    },
+    {
+     "title": "Furious",
+     "person": "Emmy Rossum",
+     "role": "Alice Black",
+     "winner": false,
+     "qid": 140517950
+    },
+    {
+     "title": "The Diplomat",
+     "person": "Keri Russell",
+     "role": "Katherine \"Kate\" Wyler",
+     "winner": false,
+     "qid": 117425241
+    },
+    {
+     "title": "Euphoria",
+     "person": "Zendaya",
+     "role": "Rue Bennett",
+     "winner": false,
+     "qid": 56275505
+    }
+   ]
+  },
+  {
+   "name": "Best Male Actor in a Television Series – Musical or Comedy",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "Spider-Noir",
+     "person": "Nicolas Cage",
+     "role": "Ben Reilly / The Spider",
+     "winner": false,
+     "qid": 123956515
+    },
+    {
+     "title": "Rooster",
+     "person": "Steve Carell",
+     "role": "Greg Russo",
+     "winner": false,
+     "qid": 137369186
+    },
+    {
+     "title": "The Lowdown",
+     "person": "Ethan Hawke",
+     "role": "Lee Raybon",
+     "winner": false,
+     "qid": 130601776
+    },
+    {
+     "title": "Widow's Bay",
+     "person": "Matthew Rhys",
+     "role": "Tom Loftis",
+     "winner": false,
+     "qid": 136498700
+    },
+    {
+     "title": "Ted Lasso",
+     "person": "Jason Sudeikis",
+     "role": "Ted Lasso",
+     "winner": false,
+     "qid": 96407897
+    },
+    {
+     "title": "The Bear",
+     "person": "Jeremy Allen White",
+     "role": "Carmen \"Carmy\" Berzatto",
+     "winner": false,
+     "qid": 112761982
+    }
+   ]
+  },
+  {
+   "name": "Best Female Actor in a Television Series – Musical or Comedy",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "The Bear",
+     "person": "Ayo Edebiri",
+     "role": "Sydney Adamu",
+     "winner": false,
+     "qid": 112761982
+    },
+    {
+     "title": "Margo's Got Money Troubles",
+     "person": "Elle Fanning",
+     "role": "Margo Millet",
+     "winner": false,
+     "qid": 124468008
+    },
+    {
+     "title": "The Four Seasons",
+     "person": "Tina Fey",
+     "role": "Kate",
+     "winner": false,
+     "qid": 131384557
+    },
+    {
+     "title": "The Comeback",
+     "person": "Lisa Kudrow",
+     "role": "Valerie Cherish",
+     "winner": false,
+     "qid": 478037
+    },
+    {
+     "title": "Hacks",
+     "person": "Jean Smart",
+     "role": "Deborah Vance",
+     "winner": false,
+     "qid": 106819328
+    },
+    {
+     "title": "Ted Lasso",
+     "person": "Hannah Waddingham",
+     "role": "Rebecca Welton",
+     "winner": false,
+     "qid": 96407897
+    }
+   ]
+  },
+  {
+   "name": "Best Male Actor in a Limited Series, Anthology Series, or Motion Picture Made for Television",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "East of Eden",
+     "person": "Christopher Abbott",
+     "role": "Adam Trask",
+     "winner": false,
+     "qid": 130633026
+    },
+    {
+     "title": "Bait",
+     "person": "Riz Ahmed",
+     "role": "Shah Latif",
+     "winner": false,
+     "qid": 130342760
+    },
+    {
+     "title": "Cape Fear",
+     "person": "Javier Bardem",
+     "role": "Max Cady",
+     "winner": false,
+     "qid": 134126367
+    },
+    {
+     "title": "DTF St. Louis",
+     "person": "Jason Bateman",
+     "role": "Clark Forrest",
+     "winner": false,
+     "qid": 135984044
+    },
+    {
+     "title": "Half Man",
+     "person": "Jamie Bell",
+     "role": "Niall Kennedy",
+     "winner": false,
+     "qid": 132644669
+    },
+    {
+     "title": "Beef",
+     "person": "Oscar Isaac",
+     "role": "Joshua \"Josh\" Martín",
+     "winner": false,
+     "qid": 112168983
+    }
+   ]
+  },
+  {
+   "name": "Best Female Actor in a Limited Series, Anthology Series, or Motion Picture Made for Television",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "Cape Fear",
+     "person": "Amy Adams",
+     "role": "Anna Bowden",
+     "winner": false,
+     "qid": 134126367
+    },
+    {
+     "title": "The Altruists",
+     "person": "Julia Garner",
+     "role": "Caroline Ellison",
+     "winner": false,
+     "qid": 135470331
+    },
+    {
+     "title": "Beef",
+     "person": "Carey Mulligan",
+     "role": "Lindsay Crane-Martín",
+     "winner": false,
+     "qid": 112168983
+    },
+    {
+     "title": "Love Story: John F. Kennedy Jr. & Carolyn Bessette",
+     "person": "Sarah Pidgeon",
+     "role": "Carolyn Bessette Kennedy",
+     "winner": false,
+     "qid": 134430340
+    },
+    {
+     "title": "East of Eden",
+     "person": "Florence Pugh",
+     "role": "Catherine \"Cathy\" Ames / Kate Albey",
+     "winner": false,
+     "qid": 130633026
+    },
+    {
+     "title": "Lucky",
+     "person": "Anya Taylor-Joy",
+     "role": "Luciana \"Lucky\" Armstrong",
+     "winner": false,
+     "qid": 131378846
+    }
+   ]
+  },
+  {
+   "name": "Best Supporting Male Actor on Television",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "Shrinking",
+     "person": "Harrison Ford",
+     "role": "Dr. Paul Rhoades",
+     "winner": false,
+     "qid": 111942171
+    },
+    {
+     "title": "DTF St. Louis",
+     "person": "David Harbour",
+     "role": "Floyd Smernitch",
+     "winner": false,
+     "qid": 135984044
+    },
+    {
+     "title": "East of Eden",
+     "person": "Hoon Lee",
+     "role": "Lee",
+     "winner": false,
+     "qid": 130633026
+    },
+    {
+     "title": "Slow Horses",
+     "person": "Jack Lowden",
+     "role": "River Cartwright",
+     "winner": false,
+     "qid": 104880809
+    },
+    {
+     "title": "Beef",
+     "person": "Charles Melton",
+     "role": "Austin Davis",
+     "winner": false,
+     "qid": 112168983
+    },
+    {
+     "title": "Black Doves",
+     "person": "Ben Whishaw",
+     "role": "Sam Young",
+     "winner": false,
+     "qid": 123153922
+    }
+   ]
+  },
+  {
+   "name": "Best Supporting Female Actor on Television",
+   "kind": "tv",
+   "nominees": [
+    {
+     "title": "DTF St. Louis",
+     "person": "Linda Cardellini",
+     "role": "Carol Love-Smernitch",
+     "winner": false,
+     "qid": 135984044
+    },
+    {
+     "title": "Hacks",
+     "person": "Hannah Einbinder",
+     "role": "Ava Daniels",
+     "winner": false,
+     "qid": 106819328
+    },
+    {
+     "title": "The Diplomat",
+     "person": "Allison Janney",
+     "role": "Grace Penn",
+     "winner": false,
+     "qid": 117425241
+    },
+    {
+     "title": "Widow's Bay",
+     "person": "Kate O'Flynn",
+     "role": "Patricia Moyer",
+     "winner": false,
+     "qid": 136498700
+    },
+    {
+     "title": "Margo's Got Money Troubles",
+     "person": "Michelle Pfeiffer",
+     "role": "Shayanne",
+     "winner": false,
+     "qid": 124468008
+    },
+    {
+     "title": "Beef",
+     "person": "Cailee Spaeny",
+     "role": "Ashley Miller",
+     "winner": false,
+     "qid": 112168983
+    }
+   ]
+  }
+ ],
+ "missing": []
+}

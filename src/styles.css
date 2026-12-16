@@ -581,7 +581,7 @@ textarea { width: 100%; background: var(--bg3); border: 1px solid var(--line); b
 .d-hero .kicker { font: 500 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; opacity: .85; margin-bottom: 7px; }
 .d-hero h2 { font: 800 clamp(28px, 7vw, 40px)/1 var(--display); font-stretch: 84%; letter-spacing: -.04em; margin-bottom: 14px; }
 .d-cta { display: flex; gap: 8px; flex-wrap: wrap; }
-.d-body { padding: 22px 22px 56px; display: grid; gap: 24px; }
+.d-body { padding: 22px 22px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }   /* a rail inside must scroll, not widen the column */
 .d-sec h3 { font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px; }
 .d-hook { font-size: 16px; line-height: 1.6; }
 .d-src { font-size: 12px; color: var(--ink3); margin: 8px 0 0; }
@@ -763,4 +763,78 @@ textarea { width: 100%; background: var(--bg3); border: 1px solid var(--line); b
 @media (max-width: 760px) {
   .mm-search { max-width: none; flex-basis: 100%; }
   .rail-sm { margin: 0 -18px; padding: 4px 18px 10px; }
+}
+
+/* ------------------------------------------------------------------ awards
+   Achromatic on purpose: amber and teal belong to the two seats, so the
+   awards marks use ink, the same colour as agreement. */
+.sec-more { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; font-size: 13px; color: var(--ink2); }
+.sec-more .ic { width: 15px; height: 15px; }
+
+.p-aw {
+  position: absolute; left: 10px; top: 27px; z-index: 2; display: inline-flex; align-items: center; gap: 3px;
+  font: 600 10.5px/1 var(--mono); color: #fff; background: rgb(8 10 12 / .72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-radius: 7px; padding: 4px 6px 4px 4px; box-shadow: 0 0 0 1px rgb(255 255 255 / .12);
+}
+.p-aw .ic { width: 13px; height: 13px; stroke-width: 1.9; }
+.p-aw.won { background: #fff; color: #0d161b; }
+.poster.has-img .p-aw { top: 8px; left: 8px; }   /* the type and year labels are hidden over artwork */
+.deck-card .poster .p-aw { left: 16px; top: 34px; }
+
+.aw-top { display: flex; flex-wrap: wrap; gap: 8px; }
+.aw-chip {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; text-align: left; cursor: pointer;
+  background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; transition: border-color .15s, box-shadow .15s;
+}
+.aw-chip:hover { border-color: var(--line2); box-shadow: var(--shadow); }
+.aw-chip .poster { width: 30px; aspect-ratio: 2 / 3; border-radius: 4px; pointer-events: none; }
+.aw-chip .poster::before { background: none; }
+.aw-chip .aw-t { display: block; font: 700 14px/1.2 var(--display); font-stretch: 92%; letter-spacing: -.015em; }
+.aw-n { display: block; font: 400 11px/1.3 var(--mono); color: var(--ink3); }
+.aw-n b { color: var(--ink); font-weight: 600; }
+
+.aw-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); align-items: start; }
+.aw-cat { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 8px 8px; content-visibility: auto; contain-intrinsic-size: auto 470px; }
+.aw-cat h3 { font: 600 11px/1.35 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink2); padding: 0 8px 10px; }
+.aw-row {
+  display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; width: 100%;
+  padding: 6px 8px; border-radius: 10px; text-align: left; background: none; border: 1px solid transparent; cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.aw-row + .aw-row { margin-top: 2px; }
+.aw-row:hover { background: var(--bg3); }
+.aw-row .poster { width: 34px; aspect-ratio: 2 / 3; border-radius: 4px; pointer-events: none; }
+.aw-row .poster::before { background: none; }
+.aw-row.is-pick { background: var(--bg3); border-color: var(--line2); }
+.aw-row.is-won { border-color: var(--ink); }
+.aw-row.is-off { cursor: default; opacity: .7; }
+.aw-ph { width: 34px; aspect-ratio: 2 / 3; border-radius: 4px; background: var(--bg4); }
+.aw-main { min-width: 0; }
+.aw-row .aw-t { display: flex; align-items: center; gap: 6px; font: 650 14.5px/1.25 var(--body); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.aw-who { display: block; font-size: 12.5px; line-height: 1.35; color: var(--ink2); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.aw-dots { display: inline-flex; gap: 3px; }
+.aw-dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+.aw-dots i.a { background: var(--a); }
+.aw-dots i.b { background: var(--b); }
+.aw-side { display: flex; align-items: center; gap: 10px; }
+.aw-side .gauge { --h: 34px; width: 26px; }
+.aw-tag { display: inline-flex; align-items: center; gap: 3px; font: 600 9.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--ink); border-radius: 5px; padding: 3px 5px; white-space: nowrap; }
+.aw-tag.won { background: var(--ink); color: var(--bg2); }
+.aw-tag .ic { width: 11px; height: 11px; }
+.aw-na { font: 400 10.5px/1.2 var(--mono); color: var(--ink3); text-align: right; max-width: 84px; }
+.aw-src { font-size: 12.5px; color: var(--ink3); max-width: 70ch; margin-top: -10px; }
+.aw-src a { color: var(--ink2); }
+
+.d-aw { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; }
+.d-aw li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.35; }
+.d-aw li .ic { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--ink3); }
+.d-aw li.won .ic { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .aw-grid { grid-template-columns: minmax(0, 1fr); }
+  .aw-cat { padding: 12px 4px 4px; }
+  .aw-side { gap: 8px; }
+  .aw-chip { padding-right: 10px; }
+  .sec-more { margin-left: 0; }
 }

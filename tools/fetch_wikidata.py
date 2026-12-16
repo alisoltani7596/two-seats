@@ -15,8 +15,15 @@ Two phases, both resumable (every response is cached under cache/wd/):
                it is paid once here rather than once per field.
   2. details - one query per field over explicit batches of item ids, which
                skips the traversal entirely and runs in seconds.
+
+Refreshing (`--refresh`): the years where titles are still appearing are
+selected again, and every title from those years, every new title, and every
+awards nominee in data/awards.json is fetched again in its own "update"
+batches (named part-uYYMMDDNN). The assembler lets those rows replace the
+older ones, so recent scores, awards and reach come out current without
+refetching the whole library.
 """
-import csv, io, json, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
+import csv, datetime, io, json, pathlib, shutil, sys, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / "cache" / "wd"
@@ -26,6 +33,7 @@ EP = "https://query.wikidata.org/sparql"
 YEARS = range(2000, 2027)
 KINDS = {"movie": ("wd:Q11424", 15), "series": ("wd:Q5398426", 8)}
 BATCH = 400
+RECENT = 2            # --refresh re-selects this many most recent years
 
 
 def label(subject, var):
@@ -178,8 +186,12 @@ def select():
     return out
 
 
-def details(qids, parts):
-    """Phase 2: one query per field over batches of ids."""
+def details(qids, parts, tag=""):
+    """Phase 2: one query per field over batches of ids.
+
+    With a tag the batches are named part-u<tag>NN, apart from the base
+    batches, so adding items never shifts which ids a cached file holds.
+    """
     qids = sorted(qids)
     for part in parts:
         select_, body, group = DETAILS[part]
@@ -191,18 +203,69 @@ def details(qids, parts):
             # hundred items, and the query times out. Keep the written order.
             hint = 'hint:Query hint:optimizer "None" .' if part in ("scores", "places") else ""
             sparql = f"SELECT {select_} WHERE {{ {hint} VALUES ?x {{ {values} }} {body} }} {group}"
-            cached(f"{part}-{i // BATCH:03d}", sparql)
+            cached(f"{part}-u{tag}{i // BATCH:02d}" if tag else f"{part}-{i // BATCH:03d}", sparql)
+
+
+def nominees(cand):
+    """Awards nominees the popularity floor would miss: kind from the awards
+    file, year and reach from one small query."""
+    path = ROOT / "data" / "awards.json"
+    if not path.exists():
+        return {}
+    kind = {}
+    for c in json.loads(path.read_text())["categories"]:
+        for n in c["nominees"]:
+            if n.get("qid"):
+                kind[f"Q{n['qid']}"] = "movie" if c["kind"] == "film" else "series"
+    todo = sorted(q for q in kind if q not in cand)
+    if not todo:
+        return {}
+    rows = run(f"""SELECT ?x ?sl (MIN(YEAR(?d)) AS ?y) WHERE {{
+      VALUES ?x {{ {" ".join("wd:" + q for q in todo)} }}
+      ?x wikibase:sitelinks ?sl . OPTIONAL {{ {{ ?x wdt:P577 ?d }} UNION {{ ?x wdt:P580 ?d }} }}
+    }} GROUP BY ?x ?sl""")
+    out = {}
+    for r in rows:
+        q = r["x"].rsplit("/", 1)[-1]
+        out[q] = {"qid": q, "t": kind[q], "year": int(r["y"]) if r.get("y") else None, "sl": int(r["sl"]), "forced": 1}
+    return out
 
 
 def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    refresh = "--refresh" in sys.argv
     CACHE.mkdir(parents=True, exist_ok=True)
+    before = {}
+    if refresh:
+        before = json.loads((ROOT / "cache" / "candidates.json").read_text())
+        stamp = datetime.date.today().strftime("%y%m%d")
+        recent = list(YEARS)[-RECENT:]
+        keep = ROOT / "cache" / f"wd-select-before-{stamp}"
+        keep.mkdir(exist_ok=True)
+        for y in recent:
+            for f in CACHE.glob(f"select-*-{y}-*.json"):
+                shutil.move(str(f), keep / f.name)
+        print(f"refresh {stamp}: selecting {recent[0]}–{recent[-1]} again (old answers kept in {keep.name}/)")
     print("phase 1: candidate selection")
     cand = select()
+    cand.update(nominees(cand))
+    # A refresh never drops a title: an item that left the selection (an edit
+    # to its class or dates, usually) keeps what was known about it.
+    for q, c in before.items():
+        cand.setdefault(q, c)
     (ROOT / "cache" / "candidates.json").write_text(json.dumps(cand, ensure_ascii=False))
     movies = sum(1 for c in cand.values() if c["t"] == "movie")
     print(f"  {len(cand):,} candidates ({movies:,} films, {len(cand) - movies:,} series)")
     print("phase 2: details")
-    details(cand, sys.argv[1:] or list(DETAILS))
+    if refresh:
+        recent_years = set(list(YEARS)[-RECENT:])
+        noms = {f"Q{n['qid']}" for c in json.loads((ROOT / "data" / "awards.json").read_text())["categories"]
+                for n in c["nominees"] if n.get("qid")} if (ROOT / "data" / "awards.json").exists() else set()
+        fresh = {q for q, c in cand.items() if q not in before or q in noms or c["year"] in recent_years}
+        print(f"  {len(fresh):,} titles to fetch again ({len(set(cand) - set(before)):,} new)")
+        details(fresh, args or list(DETAILS), tag=stamp)
+    else:
+        details(cand, args or list(DETAILS))
     print("done")
 
 

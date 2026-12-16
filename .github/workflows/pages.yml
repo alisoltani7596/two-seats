@@ -41,6 +41,12 @@ jobs:
           TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
         run: python3 tools/fetch_tmdb.py
 
+      # Re-reads the season's nominees from Wikipedia, so winners appear after
+      # the ceremony without a commit. If the page can't be read or parsed,
+      # the committed data/awards.json is used as it is.
+      - name: Refresh the awards nominees
+        run: python3 tools/fetch_awards.py || echo "kept the committed awards list"
+
       - name: Build the site
         run: python3 tools/build_site.py
       - uses: actions/configure-pages@v5

@@ -240,19 +240,46 @@ def ranked_cast(p, n=6):
 
 
 def load_parts():
-    """Every cached detail response, grouped by item id."""
-    out = {}
+    """Every cached detail response, grouped by item id.
+
+    Base batches are part-NNN; refresh batches are part-uYYMMDDNN and sort
+    after them, oldest first. Rows from a later refresh replace what an
+    earlier batch said about the same item and field.
+    """
+    out, src = {}, {}
     for path in sorted(WD.glob("*.json")):
         name = path.name
         if name.startswith("select-"):
             continue
-        part = name.rsplit("-", 1)[0]
+        part, idx = name[:-5].rsplit("-", 1)
+        group = idx[:-2] if idx.startswith("u") else "base"
         for row in json.loads(path.read_text()):
             qid = row.get("x", "").rsplit("/", 1)[-1]
             if not qid:
                 continue
-            out.setdefault(qid, {}).setdefault(part, []).append(row)
+            fields = out.setdefault(qid, {})
+            if src.get((qid, part), group) != group:
+                fields[part] = []
+            src[(qid, part)] = group
+            fields.setdefault(part, []).append(row)
     return out
+
+
+def award_ids():
+    """Titles nominated at the ceremony in data/awards.json, which are always
+    kept: {qid: (nominations, wins)}, plus the season's year."""
+    path = ROOT / "data" / "awards.json"
+    if not path.exists():
+        return {}, None
+    doc = json.loads(path.read_text())
+    out = {}
+    for c in doc["categories"]:
+        for n in c["nominees"]:
+            if n.get("qid"):
+                k = f"Q{n['qid']}"
+                noms, wins = out.get(k, (0, 0))
+                out[k] = (noms + 1, wins + bool(n.get("winner")))
+    return out, int(doc["nominated"][:4])
 
 
 def main():
@@ -262,10 +289,11 @@ def main():
     parts = load_parts()
     wp = json.loads((CACHE / "wikipedia.json").read_text()) if (CACHE / "wikipedia.json").exists() else {}
 
+    nominated, season = award_ids()
     records = []
     for qid, c in cand.items():
         floor = movie_floor if c["t"] == "movie" else series_floor
-        if c["sl"] < floor:
+        if c["sl"] < floor and qid not in nominated:
             continue
         p = parts.get(qid)
         if not p:
@@ -274,6 +302,8 @@ def main():
         title = core.get("label")
         # The earliest date wins; anything first released before 2000 is out of scope.
         year = num((p.get("first") or [{}])[0].get("vals")) or c.get("year")
+        if not year and qid in nominated:
+            year = season          # a nominee with no date in Wikidata yet: the season it competes in
         if not title or not year or year < 2000:
             continue
         c = dict(c, year=year)
@@ -353,6 +383,11 @@ def main():
 
         awards = num((p.get("awards") or [{}])[0].get("vals")) or 0
         noms = num((p.get("noms") or [{}])[0].get("vals")) or 0
+        # Wikidata records nominations weeks after they are announced; until
+        # it catches up, count the ones in data/awards.json (never both).
+        if qid in nominated:
+            noms = max(noms, nominated[qid][0])
+            awards = max(awards, nominated[qid][1])
         records.append({
             "awards": awards,
             "noms": noms,

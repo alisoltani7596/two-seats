@@ -49,6 +49,7 @@
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-seats" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16" cy="9.5" r="2.5"/><path d="M3.5 19c.6-3.3 2.6-5 5-5s4.4 1.7 5 5M14 14.3c2.6-.4 5.6.8 6.5 4.7"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><path d="M7.5 4h9v4.5a4.5 4.5 0 01-9 0z"/><path d="M7.5 6H4.5c0 2.6 1.3 4 3.4 4.3M16.5 6h3c0 2.6-1.3 4-3.4 4.3M12 13v4M8.5 20.5h7M9.5 17h5v3.5h-5z"/></symbol>
 </svg>
 
 <!-- ============================================================ setup -->
@@ -93,6 +94,7 @@
       <button type="button" data-tab="match"><svg class="ic"><use href="#i-match"/></svg><span>Match</span></button>
       <button type="button" data-tab="rate"><svg class="ic"><use href="#i-rate"/></svg><span>Rate</span></button>
       <button type="button" data-tab="browse"><svg class="ic"><use href="#i-grid"/></svg><span>Browse</span></button>
+      <button type="button" data-tab="awards"><svg class="ic"><use href="#i-award"/></svg><span>Awards</span></button>
       <button type="button" data-tab="map"><svg class="ic"><use href="#i-globe"/></svg><span>Map</span></button>
       <button type="button" data-tab="ask"><svg class="ic"><use href="#i-ask"/></svg><span>Ask</span></button>
       <button type="button" data-tab="you"><svg class="ic"><use href="#i-seats"/></svg><span>Seats</span></button>
@@ -122,6 +124,16 @@
       <p id="matchLede" class="lede"></p>
     </div>
     <div id="matchBody"><div class="skel skel-hero"></div><div class="skel skel-row"></div><div class="skel skel-row"></div><div class="skel skel-row"></div></div>
+  </section>
+
+  <!-- awards -->
+  <section class="panel" data-panel="awards">
+    <div class="panel-head">
+      <p class="eyebrow" id="awEyebrow">Awards</p>
+      <h1 id="awTitle">This season's nominees</h1>
+      <p id="awLede" class="lede"></p>
+    </div>
+    <div id="awardsBody"><div class="skel skel-row"></div><div class="skel skel-row"></div></div>
   </section>
 
   <!-- rate -->
@@ -260,7 +272,7 @@
       <span><b>Two Seats</b> · open source · no account · no tracking · <a href="https://github.com/alisoltani7596/two-seats" target="_blank" rel="noopener">source on GitHub</a></span>
     </div>
     <p class="tmdb-credit"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img src="assets/tmdb.svg" alt="TMDB" width="96" height="12"></a><span>This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</span></p>
-    <p class="credit">Title facts, people, languages, countries, locations, critics' scores and identifiers come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. One-line summaries are adapted from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; each title links to its article. Map outlines from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Posters, trailers and streaming availability come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>; availability data is provided to TMDB by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>. Not affiliated with IMDb, Rotten Tomatoes or Metacritic — scores link out so you can check the current number.</p>
+    <p class="credit">Title facts, people, languages, countries, locations, critics' scores and identifiers come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. One-line summaries are adapted from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; each title links to its article. Awards nominees are taken from Wikipedia's article on the ceremony, under the same licence. Map outlines from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Posters, trailers and streaming availability come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>; availability data is provided to TMDB by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>. Not affiliated with IMDb, Rotten Tomatoes or Metacritic — scores link out so you can check the current number.</p>
   </footer>
 </main>
 </div>

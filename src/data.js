@@ -147,6 +147,10 @@
       }
       return watchCache[cc];
     },
+    // Awards nominees (data/awards.json): a few kilobytes, loaded after the library.
+    loadAwards() {
+      return getJSON(asset("awards", "data/awards.json"));
+    },
     async loadExtra(titles) {
       merge(titles, await getJSON(asset("extra", "data/extra.json")));
     }

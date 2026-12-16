@@ -85,6 +85,21 @@ Two consequences worth knowing about:
 Because the summaries are CC BY-SA, `data/extra.json` carries a share-alike
 obligation — see [`data/README.md`](data/README.md). The code is MIT.
 
+## Awards season
+
+The **Awards** tab lists this season's Golden Globe nominees by category, with
+each nominee's fit for the two of you and the one in each category you'd most
+likely enjoy. The list comes from the English Wikipedia article for the
+ceremony (CC BY-SA 4.0), read by `tools/fetch_awards.py`, which resolves every
+nominated title to its Wikidata item: the same id the library uses. Only facts
+are kept (category, title, nominee, role), along with a link to the exact
+revision they came from. The deploy workflow reads the article again each week,
+so winners appear after the ceremony without a commit.
+
+Wikidata records nominations weeks after they are announced, so until it
+catches up the assembler counts the ones in `data/awards.json` toward a title's
+prestige score (taking whichever count is higher, never both).
+
 ## The movie map
 
 The Map tab opens on every title in the library laid out by similarity: films
@@ -191,6 +206,25 @@ fewer, better-known titles and a smaller download.
 python3 tools/assemble.py 25 14     # smaller, more mainstream
 python3 tools/assemble.py 15 8      # larger, deeper cuts
 ```
+
+The published library is built with `15 8`.
+
+### Keeping it current
+
+New titles keep arriving, and recent ones gain reviews, awards and reach for
+months. A refresh selects the last two years again and refetches only what can
+have changed, in separately named batches, so the rest of the cache stays valid:
+
+```sh
+python3 tools/fetch_awards.py              # this season's nominees → data/awards.json
+python3 tools/fetch_wikidata.py --refresh  # recent + new titles + every nominee
+python3 tools/fetch_wikipedia.py
+python3 tools/assemble.py 15 8
+.venv/bin/python tools/build_map.py
+```
+
+A refresh never drops a title it had before, and awards nominees are always
+kept, whatever their reach.
 
 Please keep the descriptive `User-Agent` in the fetchers; the Wikimedia query
 service asks for one, and a build that hammers it anonymously spoils it for
