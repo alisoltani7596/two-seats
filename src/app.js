@@ -1159,6 +1159,7 @@ function renderYou() {
   };
   $("#youBody").innerHTML = `
   <div class="col">
+    <div class="block"><h2>Feedback</h2><p>Something missing, broken or wrong? I read every message.</p><button type="button" class="btn sm" data-feedback>Send feedback</button></div>
     <div class="block"><h2>Names</h2><p>Names show up on the picks and on the share link. Nothing is sent anywhere.</p>
       <div class="stub-names">
         <label class="seat seat-a"><span class="seat-no">Seat A</span><input type="text" id="editA" maxlength="18" value="${esc(state.people.a.name)}" placeholder="Your name"></label>
@@ -1371,6 +1372,9 @@ document.addEventListener("click", ev => {
   if (b.dataset.deckseat) { state.deck.seat = b.dataset.deckseat; state.deck.history = []; save(); renderRate(); return; }
   if (b.dataset.type) { state.type = b.dataset.type; save(); renderAll(); return; }
   if (b.dataset.tab) { state.tab = b.dataset.tab; renderAll(); return; }
+  if (b.hasAttribute("data-feedback")) { openFeedback(); return; }
+  if (b.hasAttribute("data-fbclose")) { closeFeedback(); return; }
+  if (b.hasAttribute("data-fbcopy")) { copy(FB_TO, "Address copied: " + FB_TO); return; }
   if (b.dataset.vote != null) { castVote(+b.dataset.vote, +b.dataset.q); return; }
   if (b.hasAttribute("data-ballotclear")) { clearBallot(); return; }
   if (b.hasAttribute("data-awgo")) { closeDrawer(); state.tab = "awards"; renderAll(); window.scrollTo(0, 0); return; }
@@ -1560,6 +1564,8 @@ document.addEventListener("keydown", ev => {
     if (btn) btn.click();
   }
 });
+$("#fbForm").addEventListener("submit", sendFeedback);
+$("#feedback").addEventListener("click", ev => { if (ev.target.id === "feedback") closeFeedback(); });   // a click on the backdrop
 document.addEventListener("click", ev => { if (!ev.target.closest(".adder, .mm-search")) $$(".sugg").forEach(s => { s.hidden = true; }); }, true);
 
 document.addEventListener("load", ev => {
@@ -1604,6 +1610,28 @@ document.addEventListener("error", ev => {
 
 // writeText returns a promise, so a blocked clipboard shows up as a rejection,
 // not an exception: only say "Copied" once it has actually happened.
+// ---------------------------------------------------------------- feedback
+// No server: the form hands the message to the visitor's own email app.
+// The address is put together here rather than written out in the page.
+const FB_TO = ["alisoltani7596", "gmail.com"].join("@");
+function openFeedback() {
+  const d = $("#feedback");
+  if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  $("#fbMsg").focus();
+}
+function closeFeedback() { const d = $("#feedback"); if (d.open) d.close ? d.close() : d.removeAttribute("open"); }
+function sendFeedback(ev) {
+  ev.preventDefault();
+  const msg = $("#fbMsg").value.trim();
+  if (!msg) { $("#fbMsg").focus(); toast("Write a few words first"); return; }
+  const kind = (document.querySelector('input[name="fbKind"]:checked') || {}).value || "Feedback";
+  const from = $("#fbFrom").value.trim();
+  const body = `${msg}\n\n--\n${from ? `Reply to: ${from}\n` : ""}Sent from Two Seats (${state.tab} tab, ${innerWidth}px wide, ${navigator.language || "?"}, library ${BUILT})`;
+  location.href = `mailto:${FB_TO}?subject=${encodeURIComponent(`Two Seats feedback: ${kind}`)}&body=${encodeURIComponent(body)}`;
+  toast("Your email app should open now — press send there");
+  setTimeout(closeFeedback, 600);
+}
+
 function copy(text, done) {
   const ok = () => toast(done || "Copied");
   const fallback = () => {

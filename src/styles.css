@@ -868,3 +868,26 @@ textarea { width: 100%; background: var(--bg3); border: 1px solid var(--line); b
   .aw-chip { padding-right: 10px; }
   .sec-more { margin-left: 0; }
 }
+
+/* ------------------------------------------------------------------ feedback dialog */
+.fb { border: 0; padding: 0; background: none; max-width: min(520px, calc(100vw - 24px)); width: 100%; color: var(--ink); }
+.fb::backdrop { background: var(--scrim); backdrop-filter: blur(3px); }
+.fb[open] { animation: fadeIn .18s ease both; }
+.fb-in { position: relative; background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px 20px; box-shadow: var(--shadow-lift); display: grid; gap: 14px; }
+.fb-in h2 { font: 700 23px/1.15 var(--display); font-stretch: 92%; letter-spacing: -.02em; margin-top: -6px; }
+.fb-in .eyebrow { margin: 0; }
+.fb-in .hint { margin: -6px 0 0; font-size: 13px; color: var(--ink2); }
+.fb-in .close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg3); color: var(--ink2); display: grid; place-items: center; cursor: pointer; }
+.fb-fa { display: block; margin-top: 2px; }
+.fb-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.fb-kinds label { cursor: pointer; }
+.fb-kinds input { position: absolute; opacity: 0; pointer-events: none; }
+.fb-kinds span { display: inline-block; font-size: 13px; padding: 7px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink2); transition: background .15s, border-color .15s, color .15s; }
+.fb-kinds input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg2); }
+.fb-kinds input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.fb-field { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--ink2); }
+.fb-field i { font-style: normal; font-weight: 400; color: var(--ink3); }
+.fb-field textarea, .fb-field input { font: 400 15px/1.45 var(--body); color: var(--ink); background: var(--bg3); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; width: 100%; resize: vertical; }
+.fb-field textarea:focus, .fb-field input:focus { outline: none; border-color: var(--ink2); }
+.fb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fb-note { font-size: 12px !important; color: var(--ink3) !important; margin: 0 !important; }

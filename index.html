@@ -269,7 +269,7 @@
   <footer class="foot">
     <div class="foot-brand">
       <svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><rect class="m-a" x="1" y="3" width="15" height="15" rx="4"/><rect class="m-b" x="12" y="3" width="15" height="15" rx="4"/></svg>
-      <span><b>Two Seats</b> · open source · no account · no tracking · <a href="https://github.com/alisoltani7596/two-seats" target="_blank" rel="noopener">source on GitHub</a></span>
+      <span><b>Two Seats</b> · open source · no account · no tracking · <a href="https://github.com/alisoltani7596/two-seats" target="_blank" rel="noopener">source on GitHub</a> · <button type="button" class="link" data-feedback>Send feedback</button></span>
     </div>
     <p class="tmdb-credit"><a href="https://www.themoviedb.org/" target="_blank" rel="noopener"><img src="assets/tmdb.svg" alt="TMDB" width="96" height="12"></a><span>This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</span></p>
     <p class="credit">Title facts, people, languages, countries, locations, critics' scores and identifiers come from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. One-line summaries are adapted from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>; each title links to its article. Awards nominees are taken from Wikipedia's article on the ceremony, under the same licence. Map outlines from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain). Posters, trailers and streaming availability come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>; availability data is provided to TMDB by <a href="https://www.justwatch.com/" target="_blank" rel="noopener">JustWatch</a>. Not affiliated with IMDb, Rotten Tomatoes or Metacritic — scores link out so you can check the current number.</p>
@@ -280,6 +280,27 @@
 <div id="scrim" class="scrim" hidden></div>
 <aside id="drawer" class="drawer" hidden aria-label="Title details"></aside>
 <div id="player" class="player" hidden role="dialog" aria-label="Trailer"></div>
+<dialog id="feedback" class="fb" aria-labelledby="fbTitle">
+  <form id="fbForm" class="fb-in">
+    <button type="button" class="close" data-fbclose aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <p class="eyebrow">Feedback</p>
+    <h2 id="fbTitle">What should I fix or add?</h2>
+    <p class="hint">Write in English or Persian.<span class="fb-fa" dir="rtl" lang="fa">نظرتان را به فارسی هم می‌توانید بنویسید.</span></p>
+    <div class="fb-kinds" role="radiogroup" aria-label="What it's about">
+      <label><input type="radio" name="fbKind" value="Idea" checked><span>Idea</span></label>
+      <label><input type="radio" name="fbKind" value="Something broke"><span>Something broke</span></label>
+      <label><input type="radio" name="fbKind" value="Wrong data"><span>Wrong data</span></label>
+      <label><input type="radio" name="fbKind" value="Just saying hi"><span>Just saying hi</span></label>
+    </div>
+    <label class="fb-field"><span>Message</span><textarea id="fbMsg" rows="6" maxlength="1500" dir="auto" placeholder="What you liked, what got in the way, what's missing…"></textarea></label>
+    <label class="fb-field"><span>Your email or handle <i>— optional, if you'd like a reply</i></span><input id="fbFrom" type="text" maxlength="200" dir="auto" autocomplete="email"></label>
+    <div class="fb-actions">
+      <button type="submit" class="btn primary">Send by email</button>
+      <button type="button" class="btn ghost" data-fbcopy>Copy the address instead</button>
+    </div>
+    <p class="hint fb-note">This opens your email app with the message filled in; nothing is sent until you press send there.</p>
+  </form>
+</dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="boot" class="boot" hidden><span class="boot-mark"></span><p>Opening your link…</p></div>
 
