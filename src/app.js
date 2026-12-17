@@ -51,7 +51,8 @@ const state = {
     favorites: { directors: [], actors: [] },
     genres: { like: [], avoid: [] },
     settings: { cross: 0.6, quality: 1.0, recency: 0.3 },
-    region: "", services: [], theme: "", kids: false
+    region: "", services: [], theme: "", kids: false,
+    ballot: {}
   },
   filters: null,
   deck: { seat: "a", history: [] },
@@ -705,17 +706,81 @@ function awardsBadge(t) {
   const label = won ? `${won} won` : `${n.length}`;
   return `<span class="p-aw${won ? " won" : ""}" title="${esc(AWARDS.short)}: ${n.length} nomination${n.length === 1 ? "" : "s"}${won ? `, ${won} won` : ""}"><svg class="ic"><use href="#i-award"/></svg>${label}</span>`;
 }
-function awardRowHTML(n, t, pick, c) {
+// The ballot: picks made by hand, saved with the rest of the prefs.
+// state.prefs.ballot[ceremony][who][category] = Wikidata number of the pick,
+// where who is "a", "b" or "both" (a shared ballot for the pair).
+const ballotWho = () => (solo() ? "a" : state.who);
+function ballotFor(who) {
+  const all = state.prefs.ballot || (state.prefs.ballot = {});
+  const cer = all[AWARDS.ceremony] || (all[AWARDS.ceremony] = {});
+  return cer[who] || (cer[who] = {});
+}
+const ballotLabel = who => (who === "both" ? "Our" : solo() ? "Your" : `${nameOf(who)}'s`);
+function ballotScore(who) {
+  const bal = ballotFor(who);
+  let picked = 0, decided = 0, right = 0;
+  for (const k of AWARDS.categories) {
+    const q = bal[k.name];
+    if (!q) continue;
+    picked++;
+    const w = k.nominees.find(n => n.winner);
+    if (w) { decided++; if (w.qid === q) right++; }
+  }
+  return { picked, decided, right };
+}
+function castVote(i, q) {
+  const k = AWARDS.categories[i];
+  if (!k) return;
+  const who = ballotWho(), bal = ballotFor(who), t = BY_QID[q];
+  if (bal[k.name] === q) { delete bal[k.name]; toast(`${shortCat(k.name)}: back to the suggestion`); }
+  else { bal[k.name] = q; toast(`${ballotLabel(who)} pick for ${shortCat(k.name)}: ${t ? t.title : "set"}`); }
+  save();
+  renderAwards();
+  const again = document.querySelector(`[data-vote="${i}"][data-q="${q}"]`);
+  if (again) again.focus({ preventScroll: true });
+}
+function clearBallot() {
+  const who = ballotWho();
+  state.prefs.ballot[AWARDS.ceremony][who] = {};
+  save();
+  renderAwards();
+  toast(`${ballotLabel(who)} ballot cleared`);
+}
+function ballotBarHTML(won) {
+  const who = ballotWho(), mine = ballotScore(who), total = AWARDS.categories.length;
+  const seats = !solo() && who === "both" ? seatsOn() : [];
+  if (won) {
+    const line = w => { const s = ballotScore(w); return s.decided ? `<span><b>${s.right}</b> of ${s.decided}</span> ${esc(ballotLabel(w).toLowerCase() === "our" ? "together" : nameOf(w))}` : ""; };
+    const parts = [who, ...seats].map(line).filter(Boolean);
+    return `<div class="aw-ballot"><div class="aw-b-main"><strong>${parts.length ? "How the ballots did" : "No ballot was filled in"}</strong>${parts.length ? `<span class="aw-b-score">${parts.join('<i aria-hidden="true">·</i>')}</span>` : ""}</div><p class="hint">Picks that won are marked in each category.</p></div>`;
+  }
+  const others = seats.map(s => `<span class="aw-b-seat"><i class="dot ${s}"></i>${esc(nameOf(s))} ${ballotScore(s).picked}</span>`).join("");
+  return `<div class="aw-ballot">
+    <div class="aw-b-main"><strong>${ballotLabel(who)} ballot</strong><span class="aw-b-count"><b>${mine.picked}</b> of ${total} picked</span>${others}
+      ${mine.picked ? `<button type="button" class="btn ghost sm" data-ballotclear>Clear</button>` : ""}</div>
+    <p class="hint">Tap the circle beside a nominee to make it ${who === "both" ? "your joint" : solo() ? "your" : esc(nameOf(who)) + "'s"} pick; tap it again to go back to the suggestion.${seats.length ? " Switch to one name at the top for a personal ballot." : ""}</p>
+  </div>`;
+}
+function awardRowHTML(n, t, ctx) {
   const who = [n.person, n.role ? `as ${n.role}` : ""].filter(Boolean).join(" ");
-  const tag = n.winner ? `<span class="aw-tag won"><svg class="ic"><use href="#i-award"/></svg>Won</span>` : pick ? `<span class="aw-tag">${pick}</span>` : "";
-  if (!t) return `<div class="aw-row is-off"><span class="aw-ph"></span><span class="aw-main"><span class="aw-t">${esc(n.title)}</span>${who ? `<span class="aw-who">${esc(who)}</span>` : ""}</span><span class="aw-side"><span class="aw-na">not in the library yet</span></span></div>`;
-  const sc = c.scores[t.id], e = getEntry(t.id);
+  if (!t) return `<div class="aw-row is-off"><span class="aw-open"><span class="aw-ph"></span><span class="aw-main"><span class="aw-t">${esc(n.title)}</span>${who ? `<span class="aw-who">${esc(who)}</span>` : ""}</span></span><span class="aw-side"><span class="aw-na">not in the library yet</span></span></div>`;
+  const { c, i, mine, suggested, seatPicks, won } = ctx;
+  const sc = c.scores[t.id], e = getEntry(t.id), picked = mine === n.qid;
   const dots = seatsOn().filter(s => e.w[s]).map(s => `<i class="${s}"></i>`).join("");
-  return `<button type="button" class="aw-row${pick ? " is-pick" : ""}${n.winner ? " is-won" : ""}" data-open="${t.id}">
-    ${posterHTML(t, { tag: "span", bare: true, size: "mini" })}
-    <span class="aw-main"><span class="aw-t">${esc(t.title)}${dots ? `<span class="aw-dots" title="Rated">${dots}</span>` : ""}</span>${who ? `<span class="aw-who">${esc(who)}</span>` : ""}</span>
-    <span class="aw-side">${tag}<span title="${esc(gaugeLabel(sc, c))}">${gaugeHTML(sc)}</span></span>
-  </button>`;
+  let tags = "";
+  if (n.winner) tags += `<span class="aw-tag won"><svg class="ic"><use href="#i-award"/></svg>Won</span>`;
+  if (picked) tags += `<span class="aw-tag mine">${won ? (n.winner ? "Called it" : "Your pick") : `${ballotLabel(ballotWho())} pick`}</span>`;
+  else if (suggested) tags += `<span class="aw-tag">${suggested}</span>`;
+  for (const s of seatPicks) if (s.q === n.qid) tags += `<span class="aw-seat ${s.seat}" title="${esc(nameOf(s.seat))}'s pick">${esc(nameOf(s.seat))}</span>`;
+  const label = `${picked ? "Remove" : "Make"} ${t.title} ${picked ? "as" : ""} the pick for ${shortCat(ctx.cat)}`.replace("  ", " ");
+  return `<div class="aw-row${picked ? " is-mine" : suggested ? " is-pick" : ""}${n.winner ? " is-won" : ""}">
+    <button type="button" class="aw-open" data-open="${t.id}">
+      ${posterHTML(t, { tag: "span", bare: true, size: "mini" })}
+      <span class="aw-main"><span class="aw-t">${esc(t.title)}${dots ? `<span class="aw-dots" title="Rated">${dots}</span>` : ""}</span>${who ? `<span class="aw-who">${esc(who)}</span>` : ""}</span>
+    </button>
+    <span class="aw-side">${tags}<span title="${esc(gaugeLabel(sc, c))}">${gaugeHTML(sc)}</span>
+      <button type="button" class="aw-vote" data-vote="${i}" data-q="${n.qid}" aria-pressed="${picked}" aria-label="${esc(label)}" title="${picked ? "Remove this pick" : "Make this the pick"}"><svg class="ic"><use href="#i-check"/></svg></button></span>
+  </div>`;
 }
 function renderAwards() {
   const body = $("#awardsBody");
@@ -729,14 +794,14 @@ function renderAwards() {
   $("#awEyebrow").textContent = AWARDS.short;
   $("#awTitle").textContent = won ? "The winners, and how they suit you" : pair ? "This season's nominees, ranked for you two" : "This season's nominees, ranked for you";
   $("#awLede").textContent = `${awardsWhen()}; nominations were announced on ${fmtDay(AWARDS.nominated)}. `
-    + (rated ? `Every nominee carries its fit${pair ? " for each of you" : ""}, and each category marks the one ${pair ? "you'd both" : "you'd"} most likely enjoy.`
-             : "Rate a few titles and every category will mark the nominee you'd most likely enjoy. Until then the marks follow the reviews.");
+    + (rated ? `Every nominee carries its fit${pair ? " for each of you" : ""}, and each category suggests the one ${pair ? "you'd both" : "you'd"} most likely enjoy — or make your own picks.`
+             : "Rate a few titles and every category will suggest the nominee you'd most likely enjoy; until then the suggestions follow the reviews. Or make your own picks.");
   const kinds = state.type === "movie" ? ["film"] : state.type === "series" ? ["tv"] : ["film", "tv"];
   const cats = AWARDS.categories.filter(k => kinds.includes(k.kind));
   const ids = [...new Set(cats.flatMap(k => k.nominees.map(n => n.qid && BY_QID[n.qid]).filter(Boolean).map(t => t.id)))];
   const nomTitles = ids.map(id => BY_ID[id]);
   const total = id => c.scores[id].total;
-  let out = "";
+  let out = ballotBarHTML(won);
   const bets = nomTitles.filter(t => kidsOK(t) && openFor(getEntry(t.id), state.who)).sort((x, y) => total(y.id) - total(x.id)).slice(0, 12);
   if (bets.length) {
     out += `<section class="sec"><div class="sec-head"><h2>${rated ? "Your best bets" : "Best reviewed nominees"}</h2><span class="why">${rated ? "nominees you haven't seen, best fit first" : "rate a few titles to make this personal"}</span></div><div class="rail">${bets.map(t => cardHTML(t)).join("")}</div></section>`;
@@ -753,8 +818,15 @@ function renderAwards() {
     for (const k of group) {
       let best = null;
       for (const n of k.nominees) { const t = n.qid && BY_QID[n.qid]; if (t && (!best || total(t.id) > total(best.id))) best = t; }
-      const pickLabel = rated ? (pair ? "Your pick" : "Your pick") : "Best reviewed";
-      out += `<article class="aw-cat"><h3>${esc(shortCat(k.name))}</h3>${k.nominees.map(n => { const t = n.qid && BY_QID[n.qid]; return awardRowHTML(n, t, t && best && t.id === best.id && !won ? pickLabel : "", c); }).join("")}</article>`;
+      const mine = ballotFor(ballotWho())[k.name];
+      // In the pair's view, each person's own ballot shows as a small name tag.
+      const seatPicks = !solo() && state.who === "both" ? seatsOn().map(seat => ({ seat, q: ballotFor(seat)[k.name] })).filter(x => x.q) : [];
+      const i = AWARDS.categories.indexOf(k);
+      out += `<article class="aw-cat"><h3>${esc(shortCat(k.name))}</h3>${k.nominees.map(n => {
+        const t = n.qid && BY_QID[n.qid];
+        const suggested = !won && !mine && t && best && t.id === best.id ? (rated ? "Suggested" : "Best reviewed") : "";
+        return awardRowHTML(n, t, { c, i, cat: k.name, mine, suggested, seatPicks, won });
+      }).join("")}</article>`;
     }
     out += `</div></section>`;
   }
@@ -1299,6 +1371,8 @@ document.addEventListener("click", ev => {
   if (b.dataset.deckseat) { state.deck.seat = b.dataset.deckseat; state.deck.history = []; save(); renderRate(); return; }
   if (b.dataset.type) { state.type = b.dataset.type; save(); renderAll(); return; }
   if (b.dataset.tab) { state.tab = b.dataset.tab; renderAll(); return; }
+  if (b.dataset.vote != null) { castVote(+b.dataset.vote, +b.dataset.q); return; }
+  if (b.hasAttribute("data-ballotclear")) { clearBallot(); return; }
   if (b.hasAttribute("data-awgo")) { closeDrawer(); state.tab = "awards"; renderAll(); window.scrollTo(0, 0); return; }
   if (b.dataset.sharewho) { state.shareWho = b.dataset.sharewho; renderYou(); return; }
   if (b.id === "makeShare") return makeShareLink();

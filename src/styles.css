@@ -798,17 +798,19 @@ textarea { width: 100%; background: var(--bg3); border: 1px solid var(--line); b
 .aw-cat { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 8px 8px; content-visibility: auto; contain-intrinsic-size: auto 470px; }
 .aw-cat h3 { font: 600 11px/1.35 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink2); padding: 0 8px 10px; }
 .aw-row {
-  display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; width: 100%;
-  padding: 6px 8px; border-radius: 10px; text-align: left; background: none; border: 1px solid transparent; cursor: pointer;
-  transition: background .15s, border-color .15s;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding: 6px 6px 6px 8px; border-radius: 10px; border: 1px solid transparent; transition: background .15s, border-color .15s;
 }
 .aw-row + .aw-row { margin-top: 2px; }
 .aw-row:hover { background: var(--bg3); }
+.aw-open { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; min-width: 0; padding: 0; background: none; border: 0; text-align: left; color: inherit; cursor: pointer; }
 .aw-row .poster { width: 34px; aspect-ratio: 2 / 3; border-radius: 4px; pointer-events: none; }
 .aw-row .poster::before { background: none; }
 .aw-row.is-pick { background: var(--bg3); border-color: var(--line2); }
+.aw-row.is-mine { background: var(--bg3); border-color: var(--ink); }
 .aw-row.is-won { border-color: var(--ink); }
-.aw-row.is-off { cursor: default; opacity: .7; }
+.aw-row.is-off { opacity: .7; }
+.aw-row.is-off .aw-open { cursor: default; }
 .aw-ph { width: 34px; aspect-ratio: 2 / 3; border-radius: 4px; background: var(--bg4); }
 .aw-main { min-width: 0; }
 .aw-row .aw-t { display: flex; align-items: center; gap: 6px; font: 650 14.5px/1.25 var(--body); letter-spacing: -.01em; overflow-wrap: anywhere; }
@@ -821,6 +823,30 @@ textarea { width: 100%; background: var(--bg3); border: 1px solid var(--line); b
 .aw-side .gauge { --h: 34px; width: 26px; }
 .aw-tag { display: inline-flex; align-items: center; gap: 3px; font: 600 9.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--ink); border-radius: 5px; padding: 3px 5px; white-space: nowrap; }
 .aw-tag.won { background: var(--ink); color: var(--bg2); }
+.aw-tag.mine { background: var(--ink); color: var(--bg2); }
+.aw-seat { font: 600 9.5px/1 var(--mono); letter-spacing: .04em; border-radius: 5px; padding: 3px 5px; white-space: nowrap; max-width: 70px; overflow: hidden; text-overflow: ellipsis; }
+.aw-seat.a { background: var(--a); color: var(--a-ink); }
+.aw-seat.b { background: var(--b); color: var(--b-ink); }
+.aw-vote {
+  width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: none; border: 1.5px solid var(--line2); color: transparent; transition: background .15s, border-color .15s, color .15s;
+}
+.aw-vote .ic { width: 15px; height: 15px; stroke-width: 2.4; }
+.aw-vote:hover { border-color: var(--ink2); color: var(--ink3); }
+.aw-vote[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg2); }
+.aw-vote:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.aw-ballot { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; margin: 0 0 30px; }
+.aw-b-main { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.aw-b-main strong { font: 700 17px/1.2 var(--display); font-stretch: 92%; letter-spacing: -.015em; }
+.aw-b-count, .aw-b-seat, .aw-b-score { font: 400 12px/1.2 var(--mono); color: var(--ink2); display: inline-flex; align-items: center; gap: 6px; }
+.aw-b-count b, .aw-b-score b { color: var(--ink); font-weight: 600; }
+.aw-b-score i { font-style: normal; color: var(--ink3); margin: 0 4px; }
+.aw-b-seat .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.aw-b-seat .dot.a { background: var(--a); }
+.aw-b-seat .dot.b { background: var(--b); }
+.aw-b-main .btn { margin-left: auto; }
+.aw-ballot .hint { margin: 6px 0 0; font-size: 13px; }
 .aw-tag .ic { width: 11px; height: 11px; }
 .aw-na { font: 400 10.5px/1.2 var(--mono); color: var(--ink3); text-align: right; max-width: 84px; }
 .aw-src { font-size: 12.5px; color: var(--ink3); max-width: 70ch; margin-top: -10px; }
@@ -834,7 +860,11 @@ textarea { width: 100%; background: var(--bg3); border: 1px solid var(--line); b
 @media (max-width: 760px) {
   .aw-grid { grid-template-columns: minmax(0, 1fr); }
   .aw-cat { padding: 12px 4px 4px; }
-  .aw-side { gap: 8px; }
+  .aw-side { gap: 7px; }
+  .aw-side .aw-tag { display: none; }
+  .aw-side .aw-tag.won { display: inline-flex; }
+  .aw-side .aw-seat { font-size: 0; width: 10px; height: 10px; padding: 0; border-radius: 50%; }
+  .aw-row { padding-left: 6px; }
   .aw-chip { padding-right: 10px; }
   .sec-more { margin-left: 0; }
 }
